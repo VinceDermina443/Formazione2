@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentazione Professionale: Testo Unico Spese di Giustizia (D.P.R. 30 maggio 2002, n. 115)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Importa il font Inter */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+            overflow-x: hidden; /* Evita lo scroll orizzontale */
+        }
+
+        /* Stili per l'animazione delle sezioni */
+        .section-content {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .section-content.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Stili personalizzati per il quiz */
+        .quiz-container {
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            padding: 2.5rem;
+            margin-top: 2rem;
+        }
+
+        .question-box {
+            background-color: #f9fafb;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid #e5e7eb;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            margin-bottom: 0.75rem;
+            background-color: #fff;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+        }
+
+        .option-item:hover {
+            background-color: #f3f4f6;
+            border-color: #9ca3af;
+        }
+
+        .option-item input[type="radio"] {
+            margin-right: 1rem;
+        }
+
+        .option-item.selected {
+            border-color: #3b82f6;
+            background-color: #e0f2fe;
+        }
+
+        .option-item.correct {
+            background-color: #d1fae5;
+            border-color: #10b981;
+        }
+
+        .option-item.incorrect {
+            background-color: #fee2e2;
+            border-color: #ef4444;
+        }
+
+        .progress-bar-container {
+            background-color: #e5e7eb;
+            border-radius: 9999px;
+            height: 8px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background-color: #3b82f6;
+            height: 100%;
+            width: 0%;
+            border-radius: 9999px;
+            transition: width 0.3s ease-in-out;
+        }
+
+        .review-item {
+            background-color: #f9fafb;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border: 1px solid #e5e7eb;
+        }
+
+        .review-item.correct {
+            background-color: #d1fae5;
+            border-color: #10b981;
+        }
+
+        .review-item.incorrect {
+            background-color: #fee2e2;
+            border-color: #ef4444;
+        }
+
+        .review-item-icon {
+            margin-right: 0.75rem;
+        }
+
+        /* Stili per la sidebar e il contenuto principale */
+        #sidebar {
+            width: 256px; /* w-64 */
+            transition: transform 0.3s ease-in-out;
+        }
+
+        #main-content-wrapper {
+            transition: margin-left 0.3s ease-in-out;
+        }
+
+        /* Nascondi sidebar per mobile di default */
+        #sidebar.hidden-mobile {
+            transform: translateX(-100%);
+        }
+
+        /* Mostra sidebar e adatta main content per desktop */
+        @media (min-width: 768px) { /* md breakpoint */
+            #sidebar {
+                transform: translateX(0) !important; /* Sempre visibile su desktop */
+            }
+            #main-content-wrapper {
+                margin-left: 256px; /* Spazio per sidebar */
+            }
+            #sidebar-toggle-open {
+                display: none !important; /* Nascondi hamburger su desktop */
+            }
+            #sidebar-toggle-close {
+                display: none !important; /* Nascondi pulsante chiusura su desktop */
+            }
+        }
+    </style>
+</head>
+<body class="flex min-h-screen">
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="fixed top-0 left-0 h-full bg-blue-800 text-white p-4 shadow-xl transform -translate-x-full md:translate-x-0 transition-transform duration-300 ease-in-out z-50 overflow-y-auto">
+        <div class="flex justify-between items-center mb-4">
+            <h2 class="text-xl font-bold">Indice</h2>
+            <button id="sidebar-toggle-close" class="md:hidden text-white focus:outline-none">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+        </div>
+        <nav>
+            <ul class="space-y-2 text-sm font-medium">
+                <li><a href="#slide1" class="block py-2 px-3 rounded-md hover:bg-blue-700 transition duration-300">1. Introduzione al Testo Unico</a></li>
+                <li><a href="#slide2" class="block py-2 px-3 rounded-md hover:bg-blue-700 transition duration-300">2. Cos'è il D.P.R. 115/2002?</a></li>
+                <li><a href="#slide3" class="block py-2 px-3 rounded-md hover:bg-blue-700 transition duration-300">3. Principi Fondamentali</a></li>
+                <li><a href="#slide4" class="block py-2 px-3 rounded-md hover:bg-blue-700 transition duration-300">4. Ambito di Applicazione</a></li>
+                <li><a href="#slide5" class="block py-2 px-3 rounded-md hover:bg-blue-700 transition duration-300">5. Il Contributo Unificato (CUS)</a></li>
+                <li><a href="#slide6" class="block py-2 px-3 rounded-md hover:bg-blue-700 transition duration-300">6. Esenzioni dal Contributo Unificato</a></li>
+                <li><a href="#slide7" class="block py-2 px-3 rounded-md hover:bg-blue-700 transition duration-300">7. Spese Processuali Accessorie</a></li>
+                <li><a href="#slide8" class="block py-2 px-3 rounded-md hover:bg-blue-700 transition duration-300">8. Spese di CTP e CTU</a></li>
+                <li><a href="#slide9" class="block py-2 px-3 rounded-md hover:bg-blue-700 transition duration-300">9. Spese per Testimoni</a></li>
+                <li><a href="#slide10" class="block py-2 px-3 rounded-md hover:bg-blue-700 transition duration-300">10. Spese per Ufficiali Giudiziari</a></li>
+                <li><a href="#slide11" class="block py-2 px-3 rounded-md hover:bg-blue-700 transition duration-300">11. Spese per Forze dell'Ordine</a></li>
+                <li><a href="#slide12" class="block py-2 px-3 rounded-md hover:bg-blue-700 transition duration-300">12. Spese di Custodia Giudiziaria</a></li>
+                <li><a href="#slide13" class="block py-2 px-3 rounded-md hover:bg-blue-700 transition duration-300">13. Spese Straordinarie</a></li>
+                <li><a href="#slide14" class="block py-2 px-3 rounded-md hover:bg-blue-700 transition duration-300">14. Il Gratuito Patrocinio: Diritto Costituzionale</a></li>
+                <li><a href="#slide15" class="block py-2 px-3 rounded-md hover:bg-blue-700 transition duration-300">15. Requisiti di Ammissione al Gratuito Patrocinio</a></li>
+                <li><a href="#slide16" class="block py-2 px-3 rounded-md hover:bg-blue-700 transition duration-300">16. Procedura di Ammissione</a></li>
+                <li><a href="#slide17" class="block py-2 px-3 rounded-md hover:bg-blue-700 transition duration-300">17. Effetti dell'Ammissione</a></li>
+                <li><a href="#slide18" class="block py-2 px-3 rounded-md hover:bg-blue-700 transition duration-300">18. Revoca e Rinuncia al Gratuito Patrocinio</a></li>
+                <li><a href="#slide19" class="block py-2 px-3 rounded-md hover:bg-blue-700 transition duration-300">19. Onorari e Spese dei Difensori</a></li>
+                <li><a href="#slide20" class="block py-2 px-3 rounded-md hover:bg-blue-700 transition duration-300">20. Recupero Spese dal Soccombente</a></li>
+                <li><a href="#slide21" class="block py-2 px-3 rounded-md hover:bg-blue-700 transition duration-300">21. Il Credito Erariale: Natura e Prescrizione</a></li>
+                <li><a href="#slide22" class="block py-2 px-3 rounded-md hover:bg-blue-700 transition duration-300">22. Soggetti Obbligati al Pagamento</a></li>
+                <li><a href="#slide23" class="block py-2 px-3 rounded-md hover:bg-blue-700 transition duration-300">23. Le Fasi del Recupero</a></li>
+                <li><a href="#slide24" class="block py-2 px-3 rounded-md hover:bg-blue-700 transition duration-300">24. Opposizione al Decreto di Liquidazione/Recupero</a></li>
+                <li><a href="#slide25" class="block py-2 px-3 rounded-md hover:bg-blue-700 transition duration-300">25. Riscossione Coattiva</a></li>
+                <li><a href="#slide26" class="block py-2 px-3 rounded-md hover:bg-blue-700 transition duration-300">26. Spese di Giustizia nel Processo Penale</a></li>
+                <li><a href="#slide27" class="block py-2 px-3 rounded-md hover:bg-blue-700 transition duration-300">27. Spese nel Processo Amministrativo e Contabile</a></li>
+                <li><a href="#slide28" class="block py-2 px-3 rounded-md hover:bg-blue-700 transition duration-300">28. Il Funzionario di Cancelleria</a></li>
+                <li><a href="#slide29" class="block py-2 px-3 rounded-md hover:bg-blue-700 transition duration-300">29. Sanzioni e Irregolarità</a></li>
+                <li><a href="#slide30" class="block py-2 px-3 rounded-md hover:bg-blue-700 transition duration-300">30. Aggiornamenti Normativi e Giurisprudenziali</a></li>
+                <li><a href="#slide31" class="block py-2 px-3 rounded-md hover:bg-blue-700 transition duration-300">31. Problematiche del Recupero del Credito Erariale</a></li>
+                <li><a href="#slide32" class="block py-2 px-3 rounded-md hover:bg-blue-700 transition duration-300">32. Gratuito Patrocinio: Bilancio Costi/Benefici e Abusi</a></li>
+                <li><a href="#slide33" class="block py-2 px-3 rounded-md hover:bg-blue-700 transition duration-300">33. Impatto delle Spese sull'Accesso alla Giustizia</a></li>
+                <li><a href="#slide34" class="block py-2 px-3 rounded-md hover:bg-blue-700 transition duration-300">34. Digitalizzazione e Spese di Giustizia</a></li>
+                <li><a href="#slide35" class="block py-2 px-3 rounded-md hover:bg-blue-700 transition duration-300">35. Ruolo dell'Avvocato nella Gestione delle Spese</a></li>
+                <li><a href="#slide36" class="block py-2 px-3 rounded-md hover:bg-blue-700 transition duration-300">36. Questioni di Competenza e Ripartizione Funzionale</a></li>
+                <li><a href="#slide37" class="block py-2 px-3 rounded-md hover:bg-blue-700 transition duration-300">37. Esempi Pratici e Case Studies Complessi</a></li>
+                <li><a href="#slide38" class="block py-2 px-3 rounded-md hover:bg-blue-700 transition duration-300">38. Riforma Cartabia e Impatto sul TU</a></li>
+                <li><a href="#slide39" class="block py-2 px-3 rounded-md hover:bg-blue-700 transition duration-300">39. Domande e Risposte Aperte</a></li>
+                <li><a href="#slide40" class="block py-2 px-3 rounded-md hover:bg-blue-700 transition duration-300">40. Conclusioni e Prospettive Future</a></li>
+                <li><a href="#quiz" class="block py-2 px-3 rounded-md hover:bg-blue-700 transition duration-300">Quiz Interattivo</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Main Content Wrapper -->
+    <div id="main-content-wrapper" class="flex-1 flex flex-col">
+        <!-- Header (now inside main content wrapper) -->
+        <header class="bg-gradient-to-r from-blue-600 to-indigo-700 text-white shadow-lg p-4 sticky top-0 z-40">
+            <div class="container mx-auto flex justify-between items-center">
+                <h1 class="text-2xl font-bold">Il Testo Unico Spese di Giustizia</h1>
+                <p class="text-lg md:text-xl font-semibold text-blue-100">D.P.R. 30 maggio 2002, n. 115</p>
+                <p class="text-lg md:text-xl font-semibold text-[#00A0B0]">a cura di: Alessandro Azzola - 2025</p>
+                <button id="sidebar-toggle-open" class="md:hidden text-white focus:outline-none">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="container mx-auto p-6 md:p-8">
+
+            <!-- Slide 1: Introduzione al Testo Unico Spese di Giustizia -->
+            <section id="slide1" class="bg-white p-8 rounded-lg shadow-md mb-8 section-content">
+                <h2 class="text-3xl font-semibold text-blue-800 mb-4">1. Introduzione al Testo Unico Spese di Giustizia</h2>
+                <h3 class="text-xl text-gray-700 mb-6">Inquadramento e Rilevanza</h3>
+                <p class="text-gray-600 leading-relaxed mb-4">Il D.P.R. 30 maggio 2002, n. 115, noto come "Testo Unico in materia di spese di giustizia", rappresenta la disciplina organica e sistematica delle spese processuali e dei costi connessi all'amministrazione della giustizia in Italia. È uno strumento normativo fondamentale per operatori del diritto, uffici giudiziari e cittadini.</p>
+                <p class="text-gray-600 leading-relaxed mb-6">Prima dell'entrata in vigore del D.P.R. 115/2002, la materia delle spese di giustizia era frammentata in numerose leggi e decreti, spesso di difficile coordinamento e interpretazione. L'obiettivo principale del Testo Unico è stato quello di riordinare, semplificare e razionalizzare l'intera disciplina, garantendo maggiore chiarezza e certezza del diritto. Il suo impatto è cruciale per la trasparenza nella determinazione e nel recupero dei costi, per la sostenibilità finanziaria del sistema giustizia e per l'effettività del diritto di accesso alla giustizia dei cittadini.</p>
+                <div class="mt-6 text-center">
+                    <img src="https://placehold.co/600x300/e0e7ff/3f51b5?text=Giustizia+e+Trasparenza" alt="" class="rounded-lg shadow-md mx-auto">
+                </div>
+            </section>
+
+            <!-- Slide 2: Cos'è il D.P.R. 115/2002? Definizione e Contesto -->
+            <section id="slide2" class="bg-white p-8 rounded-lg shadow-md mb-8 section-content">
+                <h2 class="text-3xl font-semibold text-blue-800 mb-4">2. Cos'è il D.P.R. 115/2002?</h2>
+                <h3 class="text-xl text-gray-700 mb-6">Struttura e Contenuti Principali</h3>
+                <p class="text-gray-600 leading-relaxed mb-4">Il D.P.R. 115/2002 è un Decreto del Presidente della Repubblica che, in attuazione di una delega legislativa (Art. 18 della Legge 24 marzo 2001, n. 89), ha riorganizzato e consolidato le disposizioni in materia di spese di giustizia. Non è un codice in senso stretto, ma una compilazione organica e innovativa.</p>
+                <p class="text-gray-600 leading-relaxed mb-6">Il Testo Unico è composto da 303 articoli e si articola in due parti principali:</p>
+                <ul class="list-disc list-inside space-y-2 text-lg text-gray-700 ml-4">
+                    <li><strong>Parte I (Disposizioni Generali e Processo Civile):</strong> Questa sezione disciplina il Contributo Unificato di Spese (CUS), le spese vive, le spese per le attività dei consulenti tecnici e dei testimoni, le spese relative alle attività degli ufficiali giudiziari e delle forze dell'ordine.</li>
+                    <li><strong>Parte II (Processo Penale e Disposizioni Finali):</strong> Qui si trovano le norme specifiche per il processo penale, le disposizioni sul patrocinio a spese dello Stato (comune a tutti i tipi di processo), le norme relative alla riscossione delle spese e le disposizioni transitorie e finali.</li>
+                </ul>
+                <p class="text-gray-600 leading-relaxed mt-4">All'interno di queste parti, la struttura è suddivisa in Libri e poi in Titoli, ognuno dedicato a specifici argomenti (es. Libro I: Spese processuali civili; Libro III: Patrocinio a spese dello Stato).</p>
+                <div class="mt-6 text-center">
+                    <img src="https://placehold.co/600x300/c7d2fe/4f46e5?text=Struttura+DPR+115" alt="" class="rounded-lg shadow-md mx-auto">
+                </div>
+            </section>
+
+            <!-- Slide 3: I Principi Fondamentali che Reggono le Spese di Giustizia -->
+            <section id="slide3" class="bg-white p-8 rounded-lg shadow-md mb-8 section-content">
+                <h2 class="text-3xl font-semibold text-blue-800 mb-4">3. I Principi Fondamentali</h2>
+                <h3 class="text-xl text-gray-700 mb-6">Legalità, Proporzionalità, Trasparenza</h3>
+                <p class="text-gray-600 leading-relaxed mb-6">La disciplina delle spese di giustizia si fonda su principi cardine che ne guidano l'interpretazione e l'applicazione, garantendo equità e corretta gestione delle risorse pubbliche e private.</p>
+                <ul class="list-disc list-inside space-y-4 text-lg text-gray-700 ml-4">
+                    <li><strong>Principio di Legalità:</strong> Tutte le spese di giustizia devono essere previste e disciplinate dalla legge. Non è ammessa l'applicazione di oneri non stabiliti espressamente da una norma. Questo garantisce la certezza del diritto e previene arbitrii.
+                        <p class="text-sm text-gray-500 italic ml-6">Esempio: L'importo del Contributo Unificato non può essere determinato discrezionalmente, ma è fissato dalla legge in base al valore della controversia e al tipo di procedimento.</p>
+                    </li>
+                    <li><strong>Principio di Proporzionalità:</strong> Le spese devono essere commisurate all'effettiva attività processuale svolta e al valore economico della lite. Non devono costituire un ostacolo irragionevole all'accesso alla giustizia.
+                        <p class="text-sm text-gray-500 italic ml-6">Esempio: Il CUS aumenta all'aumentare del valore della causa, ma le esenzioni e il gratuito patrocinio mirano a mitigare l'impatto economico per i non abbienti.</p>
+                    </li>
+                    <li><strong>Principio di Trasparenza:</strong> Le modalità di calcolo, liquidazione e recupero delle spese devono essere chiare, accessibili e comprensibili per tutti gli interessati.
+                        <p class="text-sm text-gray-500 italic ml-6">Esempio: L'obbligo di motivare i decreti di liquidazione delle spese e la pubblicazione delle tabelle degli onorari per consulenti e periti.</p>
+                    </li>
+                    <li><strong>Principio di Acquisizione al Bilancio dello Stato:</strong> Le spese di giustizia, a parte quelle relative al Contributo Unificato che vengono riscosse direttamente, una volta recuperate, confluiscono nel bilancio dello Stato, contribuendo al finanziamento della giustizia.</li>
+                </ul>
+                <div class="mt-6 text-center">
+                    <img src="https://placehold.co/600x300/d1c4e9/5e35b1?text=Principi+Fondamentali" alt="" class="rounded-lg shadow-md mx-auto">
+                </div>
+            </section>
+
+            <!-- Slide 4: Ambito di Applicazione Soggettivo e Oggettivo -->
+            <section id="slide4" class="bg-white p-8 rounded-lg shadow-md mb-8 section-content">
+                <h2 class="text-3xl font-semibold text-blue-800 mb-4">4. Ambito di Applicazione</h2>
+                <h3 class="text-xl text-gray-700 mb-6">Chi e Cosa Riguarda il TU</h3>
+                <p class="text-gray-600 leading-relaxed mb-6">Il D.P.R. 115/2002 definisce chiaramente i soggetti tenuti al pagamento delle spese di giustizia e le tipologie di procedimenti a cui la normativa si applica, sia in ambito civile che penale.</p>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-4 flex items-center"><i class="fas fa-user-friends mr-3"></i> Ambito Soggettivo</h3>
+                        <ul class="list-disc list-inside space-y-2 text-lg text-gray-700 ml-4">
+                            <li><strong>Parti processuali:</strong> Sono i soggetti primariamente obbligati al pagamento delle spese (es. attore per il CUS, parte soccombente per le spese di lite).</li>
+                            <li><strong>Ausiliari del giudice:</strong> Consulenti tecnici d'ufficio (CTU), periti, custodi giudiziari, traduttori, interpreti, che hanno diritto al rimborso e/o all'onorario.</li>
+                            <li><strong>Uffici giudiziari:</strong> Cancellieri e funzionari sono responsabili della liquidazione e del recupero delle spese.</li>
+                            <li><strong>Agenzia delle Entrate-Riscossione:</strong> Ente preposto alla riscossione coattiva dei crediti erariali.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-4 flex items-center"><i class="fas fa-file-alt mr-3"></i> Ambito Oggettivo</h3>
+                        <p class="text-lg text-gray-700 mb-4">La normativa copre tutte le spese connesse allo svolgimento di un processo o di una procedura giudiziaria, distinguendo tra:</p>
+                        <ul class="list-disc list-inside space-y-2 text-lg text-gray-700 ml-4">
+                            <li><strong>Spese Processuali in senso stretto:</strong> Costi direttamente legati allo svolgimento degli atti processuali (es. Contributo Unificato, notifiche, diritti di copia, spese per le CTU, onorari di avvocato in regime di gratuito patrocinio).</li>
+                            <li><strong>Spese Generali:</strong> Riguardano l'organizzazione e il funzionamento degli uffici giudiziari, non direttamente imputabili a singoli procedimenti.</li>
+                            <li><strong>Spese Straordinarie:</strong> Interventi non ordinari e non prevedibili, che richiedono specifica autorizzazione del giudice.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="mt-6 text-center">
+                    <img src="https://placehold.co/600x300/a7ffeb/004d40?text=Ambito+Applicazione" alt="" class="rounded-lg shadow-md mx-auto">
+                </div>
+            </section>
+
+            <!-- Slide 5: Il Contributo Unificato di Spese (CUS): La Spesa Centrale -->
+            <section id="slide5" class="bg-white p-8 rounded-lg shadow-md mb-8 section-content">
+                <h2 class="text-3xl font-semibold text-blue-800 mb-4">5. Il Contributo Unificato (CUS)</h2>
+                <h3 class="text-xl text-gray-700 mb-6">Natura Giuridica e Funzione</h3>
+                <p class="text-gray-600 leading-relaxed mb-4">Il Contributo Unificato di Spese (CUS) è la principale voce di spesa dovuta al momento dell'instaurazione di un procedimento giurisdizionale, sia esso civile, amministrativo o tributario. Ha sostituito le precedenti imposte di bollo, di registro, sulle liti e di cancelleria.</p>
+                <ul class="list-disc list-inside space-y-2 text-lg text-gray-700 ml-4 mb-6">
+                    <li><strong>Natura Giuridica:</strong> Il CUS non è una tassa in senso stretto, ma una prestazione patrimoniale imposta finalizzata a concorrere alla copertura dei costi del servizio giustizia. La sua natura è stata oggetto di dibattito, con la prevalenza dell'orientamento che lo qualifica come tributo.</li>
+                    <li><strong>Funzione:</strong> Semplificare il sistema di prelievo, concentrando in un'unica voce vari tributi preesistenti e snellire la riscossione.</li>
+                </ul>
+                <h3 class="text-2xl font-semibold text-gray-800 mb-4">Criteri di Determinazione</h3>
+                <ul class="list-disc list-inside space-y-2 text-lg text-gray-700 ml-4">
+                    <li><strong>Valore della causa:</strong> Più il valore economico della controversia è elevato, maggiore sarà il CUS. Il valore è determinato secondo i criteri del codice di procedura civile (Artt. 10-14 c.p.c.).</li>
+                    <li><strong>Tipo di procedimento:</strong> Variano gli importi a seconda che si tratti di un processo ordinario, esecuzione mobiliare/immobiliare, volontaria giurisdizione, giudizio di appello, ricorso per Cassazione, etc.</li>
+                </ul>
+                <p class="text-gray-600 leading-relaxed mt-4">Nota: Questi importi sono riferiti ai giudizi ordinari e sono maggiorati in specifici casi (es. fase cautelare, appello, Cassazione). In appello e Cassazione il CUS è raddoppiato.</p>
+                <div class="mt-6 text-center">
+                    <img src="https://placehold.co/600x300/fff9c4/fbc02d?text=Contributo+Unificato" alt="" class="rounded-lg shadow-md mx-auto">
+                </div>
+            </section>
+
+            <!-- Slide 6: Esenzioni dal Contributo Unificato: Casi Specifici -->
+            <section id="slide6" class="bg-white p-8 rounded-lg shadow-md mb-8 section-content">
+                <h2 class="text-3xl font-semibold text-blue-800 mb-4">6. Esenzioni dal Contributo Unificato</h2>
+                <h3 class="text-xl text-gray-700 mb-6">L'Accesso alla Giustizia Facilitato</h3>
+                <p class="text-gray-600 leading-relaxed mb-6">Non tutti i procedimenti o i soggetti sono tenuti al versamento del Contributo Unificato. La legge prevede specifiche esenzioni, motivate da ragioni di particolare interesse pubblico o sociale, o dalla necessità di garantire l'effettività del diritto di difesa in situazioni di vulnerabilità.</p>
+                <h3 class="text-2xl font-semibold text-gray-800 mb-4">Principali Categorie di Esenzione</h3>
+                <ul class="list-disc list-inside space-y-2 text-lg text-gray-700 ml-4">
+                    <li><strong>Processi in materia di lavoro e previdenza obbligatoria:</strong> Tutte le cause relative a rapporti di lavoro (individuali e collettivi) e a prestazioni previdenziali e assistenziali obbligatorie sono esenti da CUS.</li>
+                    <li><strong>Procedimenti di famiglia:</strong> Molti procedimenti relativi a rapporti familiari, come separazioni, divorzi (congiunti), affidamento di minori, sono esenti.</li>
+                    <li><strong>Procedure fallimentari e concorsuali:</strong> Alcune fasi specifiche, in particolare quelle relative all'ammissione al passivo o alla liquidazione di crediti, possono essere esenti.</li>
+                    <li><strong>Procedimenti per l'ottenimento del gratuito patrocinio:</strong> La domanda di ammissione al patrocinio a spese dello Stato è esente da CUS.</li>
+                    <li><strong>Procedimenti di risarcimento del danno derivante da reato:</strong> Quando la parte civile agisce per il risarcimento del danno subito a causa di un reato.</li>
+                    <li><strong>Processi in materia di adozione e di interdizione/inabilitazione:</strong> Per la natura e l'importanza degli interessi in gioco.</li>
+                    <li><strong>Processi di opposizione a sanzioni amministrative in materia di circolazione stradale.</strong></li>
+                    <li><strong>Procedimenti di volontaria giurisdizione (alcuni):</strong> Ad esempio, le procedure di rettificazione di stato civile.</li>
+                </ul>
+                <div class="mt-6 text-center">
+                    <img src="https://placehold.co/600x300/b2dfdb/00796b?text=Esenzioni+Giustizia" alt="" class="rounded-lg shadow-md mx-auto">
+                </div>
+            </section>
+
+            <!-- Slide 7: Le Spese Processuali: Notificazioni, Trasferte, Diritti di Copia -->
+            <section id="slide7" class="bg-white p-8 rounded-lg shadow-md mb-8 section-content">
+                <h2 class="text-3xl font-semibold text-blue-800 mb-4">7. Spese Processuali Accessorie</h2>
+                <h3 class="text-xl text-gray-700 mb-6">Le Voci Accessorie e Indispensabili</h3>
+                <p class="text-gray-600 leading-relaxed mb-6">Oltre al Contributo Unificato, lo svolgimento di un processo comporta una serie di spese vive, essenziali per la sua prosecuzione. Queste includono i costi per le notificazioni degli atti, i rimborsi spese per le trasferte necessarie e i diritti per l'ottenimento di copie conformi di documenti.</p>
+                <ul class="list-disc list-inside space-y-2 text-lg text-gray-700 ml-4">
+                    <li><strong>Spese di Notificazione:</strong> Riguardano gli oneri per la consegna degli atti giudiziari tramite ufficiale giudiziario, posta o altre modalità previste dalla legge. Comprendono diritti fissi, spese di spedizione (es. raccomandate A/R) e, se del caso, indennità di trasferta per l'ufficiale giudiziario.</li>
+                    <li><strong>Diritti di Copia:</strong> Sono dovuti per il rilascio di copie semplici o autentiche di atti e documenti depositati in cancelleria. Gli importi variano in base al numero di pagine e al tipo di copia (semplice, conforme).</li>
+                    <li><strong>Spese di Trasferta:</strong> Rimborsi dovuti a ufficiali giudiziari, periti, custodi e altri ausiliari che devono spostarsi dal loro luogo di residenza o sede di ufficio per compiere attività connesse al processo.</li>
+                </ul>
+                <p class="text-gray-600 leading-relaxed mt-4">Generalmente, la parte che promuove l'azione o che richiede un determinato adempimento anticipa queste spese. Se la parte è ammessa al gratuito patrocinio, le spese sono anticipate dallo Stato. Al termine del processo, con la sentenza di condanna alle spese, la parte soccombente è tenuta a rimborsare alla parte vittoriosa (o allo Stato, se c'è gratuito patrocinio) tutte le spese anticipate, oltre alle spese legali.</p>
+                <div class="mt-6 text-center">
+                    <img src="https://placehold.co/600x300/c5e1a5/558b2f?text=Spese+Accessorie" alt="" class="rounded-lg shadow-md mx-auto">
+                </div>
+            </section>
+
+            <!-- Slide 8: Le Spese di CTP e CTU: L'Apporto Tecnico al Processo -->
+            <section id="slide8" class="bg-white p-8 rounded-lg shadow-md mb-8 section-content">
+                <h2 class="text-3xl font-semibold text-blue-800 mb-4">8. Spese di CTP e CTU</h2>
+                <h3 class="text-xl text-gray-700 mb-6">Onorari e Rimborsi per i Consulenti Tecnici</h3>
+                <p class="text-gray-600 leading-relaxed mb-6">Nel corso di un processo, soprattutto in materie complesse (medicina, ingegneria, contabilità), il giudice può avvalersi dell'ausilio di un Consulente Tecnico d'Ufficio (CTU). Le parti possono a loro volta nominare propri Consulenti Tecnici di Parte (CTP). Il Testo Unico disciplina gli onorari e i rimborsi spese per l'attività di questi professionisti.</p>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-4 flex items-center"><i class="fas fa-user-tie mr-3"></i> Consulente Tecnico d'Ufficio (CTU)</h3>
+                        <ul class="list-disc list-inside space-y-2 text-lg text-gray-700 ml-4">
+                            <li><strong>Nomina:</strong> È nominato dal giudice d'ufficio per rispondere a quesiti tecnici specifici.</li>
+                            <li><strong>Onorari:</strong> Determinati in base a tariffe stabilite per legge (D.M. 30 maggio 2002), che tengono conto della complessità dell'incarico, del tempo impiegato e del valore della controversia.</li>
+                            <li><strong>Liquidazione:</strong> Il CTU presenta al giudice la parcella; il giudice, con decreto, ne determina l'ammontare e ne ordina il pagamento, ponendo provvisoriamente le spese a carico delle parti o dello Stato (in caso di gratuito patrocinio).</li>
+                            <li><strong>Recupero:</strong> Le somme anticipate sono poi recuperate dalla parte soccombente.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-4 flex items-center"><i class="fas fa-user-friends mr-3"></i> Consulente Tecnico di Parte (CTP)</h3>
+                        <ul class="list-disc list-inside space-y-2 text-lg text-gray-700 ml-4">
+                            <li><strong>Nomina:</strong> È nominato liberamente dalle parti per assisterle nelle operazioni peritali.</li>
+                            <li><strong>Onorari:</strong> I compensi del CTP sono a carico esclusivo della parte che lo ha nominato, salvo che non vengano riconosciuti come spese processuali e liquidati dal giudice in caso di soccombenza della controparte.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="mt-6 text-center">
+                    <img src="https://placehold.co/600x300/b2ebf2/006064?text=CTU+CTP" alt="" class="rounded-lg shadow-md mx-auto">
+                </div>
+            </section>
+
+            <!-- Slide 9: Le Spese per Testimoni: Un Dovere Civico Rimborsato -->
+            <section id="slide9" class="bg-white p-8 rounded-lg shadow-md mb-8 section-content">
+                <h2 class="text-3xl font-semibold text-blue-800 mb-4">9. Spese per Testimoni</h2>
+                <h3 class="text-xl text-gray-700 mb-6">Indennità e Rimborsi Spese per i Chiamati a Testimoniare</h3>
+                <p class="text-gray-600 leading-relaxed mb-6">I testimoni, persone chiamate a deporre in un processo, svolgono un ruolo fondamentale per l'accertamento della verità. Il Testo Unico prevede che abbiano diritto a un rimborso per le spese sostenute e, in alcuni casi, a un'indennità per il tempo dedicato.</p>
+                <ul class="list-disc list-inside space-y-2 text-lg text-gray-700 ml-4">
+                    <li><strong>Indennità di Testimonianza:</strong> Ai testimoni residenti nel comune in cui si svolge l'udienza non spetta un'indennità per il mero fatto di aver testimoniato. Tuttavia, se la deposizione comporta una perdita di guadagno, può essere riconosciuta un'indennità giornaliera.</li>
+                    <li><strong>Rimborso Spese di Viaggio:</strong> Ai testimoni residenti fuori dal comune in cui si svolge l'udienza spettano il rimborso delle spese di viaggio (calcolato in base alle tariffe o ai chilometri percorsi) e un'indennità per ogni giorno di viaggio e di permanenza, qualora la testimonianza richieda un pernottamento.</li>
+                </ul>
+                <h3 class="text-2xl font-semibold text-gray-800 mb-4 mt-6">Modalità di Liquidazione</h3>
+                <p class="text-lg text-gray-700 leading-relaxed mb-4">Il testimone deve presentare una domanda di rimborso/liquidazione alla cancelleria del giudice, allegando la documentazione di spesa. La liquidazione è disposta dal Funzionario di Cancelleria con apposito decreto. Le somme sono anticipate dallo Stato e poi rientreranno tra le spese recuperabili dalla parte soccombente.</p>
+                <div class="mt-6 text-center">
+                    <img src="https://placehold.co/600x300/bbdefb/1a237e?text=Testimoni+e+Rimborsi" alt="" class="rounded-lg shadow-md mx-auto">
+                </div>
+            </section>
+
+            <!-- Slide 10: Le Spese per Ufficiali Giudiziari: Il Braccio Esecutivo -->
+            <section id="slide10" class="bg-white p-8 rounded-lg shadow-md mb-8 section-content">
+                <h2 class="text-3xl font-semibold text-blue-800 mb-4">10. Spese per Ufficiali Giudiziari</h2>
+                <h3 class="text-xl text-gray-700 mb-6">Diritti e Indennità per le Notifiche e l'Esecuzioni</h3>
+                <p class="text-gray-600 leading-relaxed mb-6">Gli Ufficiali Giudiziari sono figure essenziali nel sistema giudiziario, responsabili della notificazione degli atti e dell'esecuzione dei provvedimenti giudiziari. Il Testo Unico disciplina gli oneri relativi alle loro attività, che devono essere anticipati dalle parti richiedenti.</p>
+                <ul class="list-disc list-inside space-y-2 text-lg text-gray-700 ml-4">
+                    <li><strong>Diritti di Notifica:</strong> Sono un importo fisso dovuto per ogni notificazione effettuata. L'ammontare varia in base al tipo di atto e al numero di destinatari.</li>
+                    <li><strong>Indennità di Trasferta:</strong> Agli Ufficiali Giudiziari spetta un'indennità chilometrica quando devono recarsi fuori dalla sede del proprio ufficio per compiere attività di notifica o esecuzione.</li>
+                    <li><strong>Spese per Esecuzioni e Pignoramenti:</strong> Le attività esecutive (es. pignoramenti mobiliari, immobiliari, sfratti) comportano spese specifiche, come quelle per il trasporto dei beni pignorati, la valutazione, la custodia.</li>
+                </ul>
+                <p class="text-gray-600 leading-relaxed mt-4">Queste spese sono generalmente anticipate dalla parte che richiede il servizio. Nel processo civile, al termine del giudizio, rientrano nella condanna alle spese. Nel processo penale, le spese di notifica sono anticipate dallo Stato e poi recuperate.</p>
+                <div class="mt-6 text-center">
+                    <img src="https://placehold.co/600x300/ffe0b2/e65100?text=Ufficiali+Giudiziari" alt="" class="rounded-lg shadow-md mx-auto">
+                </div>
+            </section>
+
+            <!-- Slide 11: Le Spese per la Guardia di Finanza, Carabinieri, Polizia di Stato -->
+            <section id="slide11" class="bg-white p-8 rounded-lg shadow-md mb-8 section-content">
+                <h2 class="text-3xl font-semibold text-blue-800 mb-4">11. Spese per Forze dell'Ordine</h2>
+                <h3 class="text-xl text-gray-700 mb-6">Rimborsi per le Indagini e l'Attività Istruttoria</h3>
+                <p class="text-gray-600 leading-relaxed mb-6">Le Forze dell'Ordine (Guardia di Finanza, Carabinieri, Polizia di Stato, ecc.) svolgono un ruolo fondamentale nell'attività investigativa e di polizia giudiziaria su delega o richiesta dell'Autorità Giudiziaria. Il Testo Unico disciplina i rimborsi spese per le attività che svolgono nell'ambito di un procedimento penale o civile.</p>
+                <p class="text-gray-600 leading-relaxed mb-4">Le spese per le attività svolte dalle forze dell'ordine su disposizione dell'Autorità Giudiziaria rientrano tra le spese di giustizia anticipate dallo Stato. Tali spese sono poi soggette a recupero nei confronti della parte condannata al pagamento delle spese processuali. Le tipologie di spese che possono essere rimborsate includono, a titolo esemplificativo:</p>
+                <ul class="list-disc list-inside space-y-2 text-lg text-gray-700 ml-4">
+                    <li><strong>Spese di Trasferta:</strong> Rimborsi per i viaggi e le missioni del personale per compiere atti di indagine, arresti, sequestri, sopralluoghi, notifiche, o per la traduzione di detenuti.</li>
+                    <li><strong>Spese per Materiali e Attrezzature Specifiche:</strong> Costi per l'impiego di mezzi speciali, attrezzature tecniche (es. intercettazioni, rilevamenti scientifici) o materiali di consumo necessari per l'attività investigativa.</li>
+                    <li><strong>Spese per Acquisizione di Informazioni o Testimonianze:</strong> Rimborsi per le spese sostenute per l'acquisizione di prove o per l'espletamento di attività istruttorie (es. indennità per informatori, spese per traduzioni).</li>
+                </ul>
+                <p class="text-gray-600 leading-relaxed mt-4">Le spese sono certificate dall'organo che le ha sostenute e liquidate dal giudice o dal funzionario di cancelleria competente, che ne verifica la pertinenza e la congruità.</p>
+                <div class="mt-6 text-center">
+                    <img src="https://placehold.co/600x300/d1c4e9/5e35b1?text=Forze+Ordine+Spese" alt="" class="rounded-lg shadow-md mx-auto">
+                </div>
+            </section>
+
+            <!-- Slide 12: Le Spese di Custodia Giudiziaria: Beni Sotto Sequestro -->
+            <section id="slide12" class="bg-white p-8 rounded-lg shadow-md mb-8 section-content">
+                <h2 class="text-3xl font-semibold text-blue-800 mb-4">12. Spese di Custodia Giudiziaria</h2>
+                <h3 class="text-xl text-gray-700 mb-6">Gestione e Mantenimento dei Beni Sequestrati o Confiscati</h3>
+                <p class="text-gray-600 leading-relaxed mb-6">Quando beni mobili o immobili sono sottoposti a sequestro giudiziario (penale o civile) o a confisca, è spesso necessario affidarli a un custode giudiziario che ne assicuri la conservazione e la gestione. Il Testo Unico regolamenta gli onorari e i rimborsi spese dovuti a questi custodi.</p>
+                <ul class="list-disc list-inside space-y-2 text-lg text-gray-700 ml-4">
+                    <li><strong>Chi è il Custode Giudiziario:</strong> Può essere un privato, un professionista (es. commercialista per aziende), un organo pubblico, o anche la persona che deteneva il bene prima del sequestro.</li>
+                    <li><strong>Funzione del Custode:</strong> Assicurare la conservazione, la gestione e l'eventuale amministrazione dei beni sequestrati/confiscati, evitando il deterioramento o la dispersione.</li>
+                    <li><strong>Onorari e Rimborsi Spese:</strong> L'onorario è determinato in base a tabelle ministeriali che tengono conto della natura del bene, del suo valore, della complessità della gestione e del tempo impiegato. Sono rimborsate anche le spese vive sostenute per la conservazione (es. manutenzione, utenze, assicurazioni), il trasporto, o altre necessità.</li>
+                </ul>
+                <p class="text-gray-600 leading-relaxed mt-4">La liquidazione avviene su istanza del custode al giudice, con decreto. Le spese di custodia sono anticipate dallo Stato (se il sequestro è penale o in caso di gratuito patrocinio nel civile) e poi poste a carico della parte cui è imputabile la necessità della custodia.</p>
+                <div class="mt-6 text-center">
+                    <img src="https://placehold.co/600x300/ffcdd2/b71c1c?text=Custodia+Beni" alt="" class="rounded-lg shadow-md mx-auto">
+                </div>
+            </section>
+
+            <!-- Slide 13: Le Spese Straordinarie: Casi Particolari -->
+            <section id="slide13" class="bg-white p-8 rounded-lg shadow-md mb-8 section-content">
+                <h2 class="text-3xl font-semibold text-blue-800 mb-4">13. Spese Straordinarie</h2>
+                <h3 class="text-xl text-gray-700 mb-6">Interventi Non Standardizzati</h3>
+                <p class="text-gray-600 leading-relaxed mb-6">Il Testo Unico prevede una categoria residuale di spese, denominate "straordinarie", che non rientrano nelle voci ordinarie e prevedibili. Sono costi eccezionali, sostenuti per esigenze specifiche e imprevedibili del processo.</p>
+                <p class="text-gray-600 leading-relaxed mb-4">Le spese straordinarie si caratterizzano per:</p>
+                <ul class="list-disc list-inside space-y-2 text-lg text-gray-700 ml-4">
+                    <li><strong>Eccezionalità:</strong> Non sono spese ricorrenti o prevedibili nell'ordinaria amministrazione di un processo.</li>
+                    <li><strong>Necessità:</strong> Devono essere indispensabili per il corretto svolgimento delle indagini, dell'istruttoria o per la conservazione di prove o beni.</li>
+                    <li><strong>Autorizzazione preventiva:</strong> La loro sostenibilità è quasi sempre subordinata a una preventiva autorizzazione del giudice o dell'autorità giudiziaria procedente, che ne valuta la necessità e la congruità.</li>
+                </ul>
+                <h3 class="text-2xl font-semibold text-gray-800 mb-4 mt-6">Esempi di Spese Straordinarie</h3>
+                <ul class="list-disc list-inside space-y-2 text-lg text-gray-700 ml-4">
+                    <li>Costi per l'esumazione di cadaveri a fini autoptici.</li>
+                    <li>Spese per demolizioni o rimozioni di manufatti abusivi.</li>
+                    <li>Costi per l'impiego di macchinari o tecnologie altamente specializzate non rientranti nelle tariffe ordinarie (es. indagini subacquee, utilizzo di droni per rilievi particolari).</li>
+                    <li>Spese per la bonifica di siti inquinati in seguito a sequestro.</li>
+                </ul>
+                <div class="mt-6 text-center">
+                    <img src="https://placehold.co/600x300/bbdefb/1a237e?text=Spese+Straordinarie" alt="" class="rounded-lg shadow-md mx-auto">
+                </div>
+            </section>
+
+            <!-- Slide 14: Il Gratuito Patrocinio: Diritto Costituzionale all'Accesso -->
+            <section id="slide14" class="bg-white p-8 rounded-lg shadow-md mb-8 section-content">
+                <h2 class="text-3xl font-semibold text-blue-800 mb-4">14. Il Gratuito Patrocinio: Diritto Costituzionale</h2>
+                <h3 class="text-xl text-gray-700 mb-6">Principi e Finalità</h3>
+                <p class="text-gray-600 leading-relaxed mb-6">Il Patrocinio a spese dello Stato, comunemente noto come "Gratuito Patrocinio", è un istituto fondamentale del nostro ordinamento giuridico che mira a garantire il diritto di difesa (Art. 24, comma 3, Costituzione) ai soggetti non abbienti, in ogni stato e grado del processo, sia civile, penale, amministrativo, contabile e tributario.</p>
+                <h3 class="text-2xl font-semibold text-gray-800 mb-4">Rilievo Costituzionale e Finalità</h3>
+                <ul class="list-disc list-inside space-y-2 text-lg text-gray-700 ml-4">
+                    <li><strong>Rilievo Costituzionale:</strong> L'articolo 24 della Costituzione italiana recita: "Sono assicurati ai non abbienti, con appositi istituti, i mezzi per agire e difendersi davanti ad ogni giurisdizione". Questa norma è la base e la garanzia ultima del gratuito patrocinio.</li>
+                    <li><strong>Finalità:</strong>
+                        <ul class="list-circle list-inside ml-6 space-y-1">
+                            <li>Garantire il Diritto di Difesa: Assicurare che la condizione economica non sia un ostacolo insuperabile.</li>
+                            <li>Uguaglianza Sostanziale: Rimuovere gli ostacoli di ordine economico e sociale.</li>
+                            <li>Funzione Sociale della Giustizia: Rendere il sistema giudiziario accessibile a tutti i cittadini.</li>
+                        </ul>
+                    </li>
+                </ul>
+                <p class="text-gray-600 leading-relaxed mt-4">In sintesi: Lo Stato si fa carico delle spese legali (onorari dell'avvocato) e delle spese processuali (es. CUS, notifiche, CTU) per conto del cittadino ammesso, salvo poi, in specifici casi, recuperarle dalla controparte soccombente o dal condannato.</p>
+                <div class="mt-6 text-center">
+                    <img src="https://placehold.co/600x300/c7d2fe/4f46e5?text=Gratuito+Patrocinio" alt="" class="rounded-lg shadow-md mx-auto">
+                </div>
+            </section>
+
+            <!-- Slide 15: Requisiti di Ammissione al Gratuito Patrocinio -->
+            <section id="slide15" class="bg-white p-8 rounded-lg shadow-md mb-8 section-content">
+                <h2 class="text-3xl font-semibold text-blue-800 mb-4">15. Requisiti di Ammissione al Gratuito Patrocinio</h2>
+                <h3 class="text-xl text-gray-700 mb-6">Criteri Economici e Non Economici</h3>
+                <p class="text-gray-600 leading-relaxed mb-6">L'ammissione al patrocinio a spese dello Stato non è automatica, ma richiede la sussistenza di specifici requisiti, sia di natura economica che relativi alla fondatezza della pretesa che si intende far valere in giudizio.</p>
+                <h3 class="text-2xl font-semibold text-gray-800 mb-4">I Requisiti Principali</h3>
+                <ul class="list-disc list-inside space-y-2 text-lg text-gray-700 ml-4">
+                    <li><strong>Reddito:</strong> Il parametro principale è il reddito imponibile, risultante dall'ultima dichiarazione dei redditi, del richiedente e dei suoi familiari conviventi (se non vi sono interessi conflittuali nel processo).
+                        <p class="text-sm text-gray-500 italic ml-6">Limite annuale: Questo limite viene aggiornato ogni due anni con decreto ministeriale. (Es. circa € 12.838,01 per il biennio 2024/2025 - *valore indicativo, da verificare annualmente*).</p>
+                    </li>
+                    <li><strong>Non manifesta infondatezza della pretesa (nel civile e amministrativo):</strong> La domanda o la difesa che si intende proporre non deve essere "manifestamente infondata", cioè palesemente priva di possibilità di successo.</li>
+                    <li><strong>Assenza di condanna per reati gravi (nel penale):</strong> Non può essere ammesso chi è stato condannato con sentenza definitiva per determinati reati (es. associazione a delinquere di stampo mafioso).</li>
+                    <li><strong>Assenza di interessi conflittuali:</strong> Non si può essere ammessi se gli interessi della parte che chiede il gratuito patrocinio sono in conflitto con quelli di un familiare convivente.</li>
+                </ul>
+                <div class="mt-6 text-center">
+                    <img src="https://placehold.co/600x300/ffe0b2/e65100?text=Requisiti+Patrocinio" alt="" class="rounded-lg shadow-md mx-auto">
+                </div>
+            </section>
+
+            <!-- Slide 16: Procedura di Ammissione: Dalla Domanda alla Decisione -->
+            <section id="slide16" class="bg-white p-8 rounded-lg shadow-md mb-8 section-content">
+                <h2 class="text-3xl font-semibold text-blue-800 mb-4">16. Procedura di Ammissione</h2>
+                <h3 class="text-xl text-gray-700 mb-6">Passi e Documentazione Necessaria</h3>
+                <p class="text-gray-600 leading-relaxed mb-6">La procedura per ottenere l'ammissione al patrocinio a spese dello Stato è un iter amministrativo che richiede la presentazione di una domanda corredata di documentazione specifica e una valutazione da parte di organismi preposti.</p>
+                <h3 class="text-2xl font-semibold text-gray-800 mb-4">Fasi del Procedimento</h3>
+                <ul class="list-disc list-inside space-y-2 text-lg text-gray-700 ml-4">
+                    <li><strong>Domanda di Ammissione:</strong> Presentata dall'interessato o dal suo avvocato.
+                        <ul class="list-circle list-inside ml-6 space-y-1">
+                            <li>Nel civile/amministrativo: Al Consiglio dell'Ordine degli Avvocati.</li>
+                            <li>Nel penale: Alla cancelleria del giudice competente.</li>
+                        </ul>
+                    </li>
+                    <li><strong>Documentazione Necessaria:</strong> Copia del documento d'identità, codice fiscale, dichiarazioni reddituali (CUD, 730, Unico), eventuale documentazione attestante i redditi familiari.</li>
+                    <li><strong>Ruolo del Consiglio dell'Ordine (Civile/Amministrativo):</strong> Esamina la domanda, valuta i requisiti e delibera l'ammissione, il rigetto o l'inammissibilità entro 30 giorni.</li>
+                    <li><strong>Ruolo del Giudice (Penale):</strong> Verifica i requisiti (anche tramite Guardia di Finanza) ed emette un decreto di ammissione o di rigetto.</li>
+                    <li><strong>Comunicazione della Decisione:</strong> La decisione viene comunicata al richiedente. In caso di rigetto, è possibile proporre ricorso.</li>
+                </ul>
+                <div class="mt-6 text-center">
+                    <img src="https://placehold.co/600x300/c8e6c9/2e7d32?text=Procedura+Ammissione" alt="" class="rounded-lg shadow-md mx-auto">
+                </div>
+            </section>
+
+            <!-- Slide 17: Effetti dell'Ammissione al Gratuito Patrocinio -->
+            <section id="slide17" class="bg-white p-8 rounded-lg shadow-md mb-8 section-content">
+                <h2 class="text-3xl font-semibold text-blue-800 mb-4">17. Effetti dell'Ammissione</h2>
+                <h3 class="text-xl text-gray-700 mb-6">Vantaggi e Obblighi per il Beneficiario</h3>
+                <p class="text-gray-600 leading-relaxed mb-6">L'ammissione al patrocinio a spese dello Stato produce effetti significativi per il beneficiario, esonerandolo dal sostenere direttamente i costi del processo, ma imponendogli anche specifici obblighi. Gli effetti decorrono dalla data in cui l'istanza è presentata e si estendono a tutti i gradi e fasi del processo, salvo revoca.</p>
+                <h3 class="text-2xl font-semibold text-gray-800 mb-4">Principali Effetti</h3>
+                <ul class="list-disc list-inside space-y-2 text-lg text-gray-700 ml-4">
+                    <li><strong>Esenzione da Spese Processuali:</strong> Il beneficiario è esonerato dal pagamento di tutte le spese relative al processo (Contributo Unificato, notifiche, diritti di copia, spese per CTU, testimoni, ufficiali giudiziari, ecc.).</li>
+                    <li><strong>Onorari dell'Avvocato:</strong> Gli onorari del difensore sono a carico dello Stato. L'avvocato presenterà istanza di liquidazione al giudice e sarà pagato direttamente dallo Stato.</li>
+                    <li><strong>Onorari del Consulente Tecnico di Parte (CTP):</strong> Se necessario, anche le spese del CTP possono essere ammesse al patrocinio a spese dello Stato.</li>
+                </ul>
+                <h3 class="text-2xl font-semibold text-gray-800 mb-4 mt-6">Obblighi del Beneficiario</h3>
+                <ul class="list-disc list-inside space-y-2 text-lg text-gray-700 ml-4">
+                    <li><strong>Obbligo di comunicazione:</strong> Il beneficiario deve comunicare immediatamente ogni variazione delle condizioni reddituali rilevanti.</li>
+                    <li><strong>Obbligo di verità:</strong> Le dichiarazioni rese nella domanda di ammissione devono essere veritiere. La falsità comporta la revoca e sanzioni penali.</li>
+                    <li><strong>Diligenza:</strong> Il beneficiario è tenuto a collaborare con il proprio difensore e a seguire il processo con la dovuta diligenza.</li>
+                </ul>
+                <div class="mt-6 text-center">
+                    <img src="https://placehold.co/600x300/e1f5fe/01579b?text=Effetti+Patrocinio" alt="" class="rounded-lg shadow-md mx-auto">
+                </div>
+            </section>
+
+            <!-- Slide 18: Revoca e Rinuncia al Gratuito Patrocinio -->
+            <section id="slide18" class="bg-white p-8 rounded-lg shadow-md mb-8 section-content">
+                <h2 class="text-3xl font-semibold text-blue-800 mb-4">18. Revoca e Rinuncia al Gratuito Patrocinio</h2>
+                <h3 class="text-xl text-gray-700 mb-6">Cause di Decadenza e Possibilità di Interruzione</h3>
+                <p class="text-gray-600 leading-relaxed mb-6">L'ammissione al patrocinio a spese dello Stato non è un diritto irrevocabile. Esistono condizioni, previste dalla legge, che possono portare alla revoca dell'ammissione, con conseguenze significative per il beneficiario. È anche possibile per il beneficiario rinunciare all'istituto.</p>
+                <h3 class="text-2xl font-semibold text-gray-800 mb-4">Cause di Revoca e Effetti</h3>
+                <ul class="list-disc list-inside space-y-2 text-lg text-gray-700 ml-4">
+                    <li><strong>Cause di Revoca Obbligatoria:</strong>
+                        <ul class="list-circle list-inside ml-6 space-y-1">
+                            <li>Falsità o incompletezza delle dichiarazioni sostitutive.</li>
+                            <li>Superamento del limite di reddito (la revoca opera dalla data del superamento).</li>
+                            <li>Mancanza delle condizioni per l'ammissione (es. pretesa manifestamente infondata).</li>
+                            <li>Sentenza definitiva per determinati reati (solo nel penale).</li>
+                        </ul>
+                    </li>
+                    <li><strong>Revoca Facoltativa:</strong> Il giudice può revocare l'ammissione se l'azione giudiziaria intrapresa è ritenuta in prosieguo di giudizio manifestamente infondata.</li>
+                    <li><strong>Effetti della Revoca:</strong> Comporta il recupero da parte dello Stato di tutte le somme anticipate per conto del beneficiario (CUS, spese di notifica, onorari avvocato e CTU, ecc.). La presentazione di dichiarazioni mendaci è penalmente sanzionata.</li>
+                    <li><strong>Rinuncia del Beneficiario:</strong> Il beneficiario può in qualsiasi momento rinunciare. In questo caso, da quel momento in poi, sarà lui a farsi carico delle spese processuali. La rinuncia non comporta il recupero retroattivo delle somme già anticipate.</li>
+                </ul>
+                <div class="mt-6 text-center">
+                    <img src="https://placehold.co/600x300/ffcdd2/b71c1c?text=Revoca+Patrocinio" alt="" class="rounded-lg shadow-md mx-auto">
+                </div>
+            </section>
+
+            <!-- Slide 19: Onorari e Spese dei Difensori nel Gratuito Patrocinio -->
+            <section id="slide19" class="bg-white p-8 rounded-lg shadow-md mb-8 section-content">
+                <h2 class="text-3xl font-semibold text-blue-800 mb-4">19. Onorari e Spese dei Difensori</h2>
+                <h3 class="text-xl text-gray-700 mb-6">La Liquidazione del Compenso</h3>
+                <p class="text-gray-600 leading-relaxed mb-6">L'avvocato che assiste una parte ammessa al patrocinio a spese dello Stato ha diritto al compenso per la propria attività professionale, il cui pagamento è a carico dello Stato. La legge stabilisce criteri specifici per la determinazione di tali onorari.</p>
+                <h3 class="text-2xl font-semibold text-gray-800 mb-4">Criteri e Procedura di Liquidazione</h3>
+                <ul class="list-disc list-inside space-y-2 text-lg text-gray-700 ml-4">
+                    <li><strong>Criteri di Liquidazione:</strong> Gli onorari dell'avvocato sono liquidati dal giudice con decreto di pagamento, sulla base dei parametri forensi stabiliti dal Decreto Ministeriale (attualmente il D.M. 55/2014 e successivi aggiornamenti).
+                        <p class="text-sm text-gray-500 italic ml-6">Parametro di Riduzione: La norma (Art. 82 D.P.R. 115/2002) prevede che gli importi siano ridotti del 50%. Questa riduzione è stata oggetto di acceso dibattito.</p>
+                    </li>
+                    <li><strong>Fase di Liquidazione:</strong> Al termine di ogni fase o grado del processo, l'avvocato presenta un'istanza di liquidazione al giudice. Il giudice verifica la richiesta e la congruità delle somme, emettendo un decreto di pagamento.</li>
+                    <li><strong>Spese:</strong> Le spese vive sostenute dall'avvocato (es. marche da bollo non coperte, spese di viaggio) sono rimborsabili se debitamente documentate e ritenute necessarie.</li>
+                </ul>
+                <div class="mt-6 text-center">
+                    <img src="https://placehold.co/600x300/ffecb3/ff8f00?text=Onorari+Difensori" alt="" class="rounded-lg shadow-md mx-auto">
+                </div>
+            </section>
+
+            <!-- Slide 20: Il Recupero delle Spese dal Soccombente non Ammesso -->
+            <section id="slide20" class="bg-white p-8 rounded-lg shadow-md mb-8 section-content">
+                <h2 class="text-3xl font-semibold text-blue-800 mb-4">20. Recupero Spese dal Soccombente</h2>
+                <h3 class="text-xl text-gray-700 mb-6">Il Principio della Soccombenza e il Credito Erariale</h3>
+                <p class="text-gray-600 leading-relaxed mb-6">Un principio fondamentale del processo civile è quello della soccombenza, secondo cui la parte che perde la causa è tenuta a rimborsare le spese processuali all'avversario vittorioso. Questo principio si applica anche quando la parte vittoriosa era ammessa al gratuito patrocinio.</p>
+                <h3 class="text-2xl font-semibold text-gray-800 mb-4">Modalità di Recupero</h3>
+                <ul class="list-disc list-inside space-y-2 text-lg text-gray-700 ml-4">
+                    <li><strong>Principio della Soccombenza:</strong> Il giudice condanna la parte soccombente al rimborso delle spese processuali e degli onorari di avvocato in favore della parte vittoriosa.</li>
+                    <li><strong>Recupero dal Soccombente non Ammesso:</strong> Se la parte vittoriosa era ammessa al gratuito patrocinio, lo Stato ha anticipato le spese. La sentenza di condanna alle spese del soccombente (che non è ammesso al gratuito patrocinio) prevede il pagamento a favore dello Stato.</li>
+                    <li><strong>Modalità di Recupero:</strong> La cancelleria calcola le spese anticipate, viene emesso un decreto di pagamento/ingiunzione, e se non pagato spontaneamente, il credito viene iscritto a ruolo e affidato all'Agenzia delle Entrate-Riscossione per la riscossione coattiva.</li>
+                </ul>
+                <p class="text-gray-600 leading-relaxed mt-4">Eccezione: Se il soccombente è anch'esso ammesso al gratuito patrocinio, lo Stato non può recuperare le spese nei suoi confronti.</p>
+                <div class="mt-6 text-center">
+                    <img src="https://placehold.co/600x300/ffcdd2/d32f2f?text=Recupero+Spese" alt="" class="rounded-lg shadow-md mx-auto">
+                </div>
+            </section>
+
+            <!-- Slide 21: Il Credito Erariale: Natura e Prescrizione -->
+            <section id="slide21" class="bg-white p-8 rounded-lg shadow-md mb-8 section-content">
+                <h2 class="text-3xl font-semibold text-blue-800 mb-4">21. Il Credito Erariale: Natura e Prescrizione</h2>
+                <h3 class="text-xl text-gray-700 mb-6">Un Credito Pubblico per la Giustizia</h3>
+                <p class="text-gray-600 leading-relaxed mb-6">Il Testo Unico in materia di spese di giustizia disciplina in modo specifico il "credito erariale", ossia le somme dovute allo Stato a titolo di spese processuali anticipate o dovute a fronte di servizi giudiziari. Comprendere la sua natura e i termini di prescrizione è fondamentale per la corretta gestione.</p>
+                <h3 class="text-2xl font-semibold text-gray-800 mb-4">Caratteristiche e Prescrizione</h3>
+                <ul class="list-disc list-inside space-y-2 text-lg text-gray-700 ml-4">
+                    <li><strong>Natura del Credito Erariale:</strong> Si tratta di un credito di diritto pubblico che sorge in capo allo Stato per le spese sostenute o anticipate nell'interesse della giustizia.</li>
+                    <li><strong>Formazione del Credito:</strong> Il credito si forma quando l'obbligo di pagamento diviene definitivo (es. con la sentenza di condanna alle spese o l'iscrizione a ruolo della causa).</li>
+                    <li><strong>Modalità di Accertamento:</strong> Le somme sono accertate e quantificate dagli uffici di cancelleria, con la formazione di un titolo esecutivo.</li>
+                    <li><strong>Termini di Prescrizione:</strong> La prescrizione ordinaria per i crediti erariali in materia di spese di giustizia è di dieci anni (Art. 2946 c.c.), salvo diverse previsioni specifiche (es. cinque anni per il mantenimento detenuti). Il termine decorre dal momento in cui il credito è esigibile.</li>
+                </ul>
+                <div class="mt-6 text-center">
+                    <img src="https://placehold.co/600x300/ffeb3b/fbc02d?text=Credito+Erariale" alt="" class="rounded-lg shadow-md mx-auto">
+                </div>
+            </section>
+
+            <!-- Slide 22: Soggetti Obbligati al Pagamento delle Spese -->
+            <section id="slide22" class="bg-white p-8 rounded-lg shadow-md mb-8 section-content">
+                <h2 class="text-3xl font-semibold text-blue-800 mb-4">22. Soggetti Obbligati al Pagamento</h2>
+                <h3 class="text-xl text-gray-700 mb-6">Chi Paga e In Che Ordine</h3>
+                <p class="text-gray-600 leading-relaxed mb-6">Il Testo Unico identifica chiaramente i soggetti che sono tenuti al pagamento delle spese di giustizia, stabilendo anche un ordine di priorità o una responsabilità solidale, a seconda della tipologia di spesa e del contesto processuale.</p>
+                <h3 class="text-2xl font-semibold text-gray-800 mb-4">Principali Soggetti Obbligati</h3>
+                <ul class="list-disc list-inside space-y-2 text-lg text-gray-700 ml-4">
+                    <li><strong>Per il Contributo Unificato (CUS):</strong> La parte che si costituisce in giudizio (attore, ricorrente, convenuto in riconvenzionale, ecc.). L'obbligo sorge al momento dell'iscrizione a ruolo o della costituzione.</li>
+                    <li><strong>Per le Spese Anticipate dallo Stato (nel civile):</strong> La parte soccombente è condannata a rimborsare queste spese allo Stato (se la parte vittoriosa era ammessa al gratuito patrocinio) o alla parte vittoriosa. Se più parti sono soccombenti, sono generalmente obbligate in solido.</li>
+                    <li><strong>Per le Spese nel Processo Penale:</strong> Il condannato è obbligato al pagamento delle spese processuali. Il prosciolto non è tenuto al pagamento, salvo eccezioni.</li>
+                    <li><strong>Per Onorari e Spese di CTU, Periti, Traduttori:</strong> Le parti che hanno richiesto l'attività possono essere tenute all'anticipazione. Lo Stato anticipa in caso di gratuito patrocinio o quando l'attività è disposta d'ufficio. Il soccombente/condannato è il soggetto finale cui sono poste a carico.</li>
+                </ul>
+                <div class="mt-6 text-center">
+                    <img src="https://placehold.co/600x300/b2eaff/01579b?text=Soggetti+Obbligati" alt="" class="rounded-lg shadow-md mx-auto">
+                </div>
+            </section>
+
+            <!-- Slide 23: Le Fasi del Recupero: Dalla Liquidazione all'Escussione -->
+            <section id="slide23" class="bg-white p-8 rounded-lg shadow-md mb-8 section-content">
+                <h2 class="text-3xl font-semibold text-blue-800 mb-4">23. Le Fasi del Recupero</h2>
+                <h3 class="text-xl text-gray-700 mb-6">Il Processo Amministrativo di Riscossione</h3>
+                <p class="text-gray-600 leading-relaxed mb-6">Il recupero delle spese di giustizia, in particolare quelle anticipate dallo Stato, segue un iter amministrativo ben definito, che parte dalla liquidazione delle somme e può culminare nella riscossione coattiva in caso di mancato pagamento spontaneo.</p>
+                <h3 class="text-2xl font-semibold text-gray-800 mb-4">Le Fasi del Processo di Recupero</h3>
+                <ul class="list-disc list-inside space-y-2 text-lg text-gray-700 ml-4">
+                    <li><strong>Liquidazione delle Spese:</strong> Il Funzionario di Cancelleria calcola l'ammontare delle spese dovute e emette un decreto di pagamento o una nota di credito.</li>
+                    <li><strong>Sollecitazione di Pagamento / Invito al Pagamento:</strong> Spesso, prima dell'iscrizione a ruolo, l'ufficio invia un primo invito al pagamento.</li>
+                    <li><strong>Iscrizione a Ruolo:</strong> Se il pagamento non avviene, il credito viene iscritto a ruolo (un elenco con valore di titolo esecutivo) e trasmesso all'Agenzia delle Entrate-Riscossione.</li>
+                    <li><strong>Riscossione Coattiva (a cura dell'Agenzia delle Entrate-Riscossione):</strong> L'Agenzia notifica la cartella di pagamento e, in caso di mancato pagamento, può avviare pignoramenti (mobiliari, immobiliari, crediti), fermo amministrativo di veicoli, iscrizione di ipoteca legale.</li>
+                </ul>
+                <div class="mt-6 text-center">
+                    <img src="https://placehold.co/600x300/a7ffeb/004d40?text=Fasi+Recupero" alt="" class="rounded-lg shadow-md mx-auto">
+                </div>
+            </section>
+
+            <!-- Slide 24: L'Opposizione al Decreto di Liquidazione/Recupero -->
+            <section id="slide24" class="bg-white p-8 rounded-lg shadow-md mb-8 section-content">
+                <h2 class="text-3xl font-semibold text-blue-800 mb-4">24. Opposizione al Decreto di Liquidazione/Recupero</h2>
+                <h3 class="text-xl text-gray-700 mb-6">Strumenti di Tutela del Debitore</h3>
+                <p class="text-gray-600 leading-relaxed mb-6">Il debitore delle spese di giustizia non è privo di strumenti per tutelarsi contro un provvedimento di liquidazione o recupero che ritiene errato o ingiusto. Il Testo Unico prevede un apposito procedimento di opposizione.</p>
+                <h3 class="text-2xl font-semibold text-gray-800 mb-4">Oggetto, Motivi e Procedura</h3>
+                <ul class="list-disc list-inside space-y-2 text-lg text-gray-700 ml-4">
+                    <li><strong>Oggetto dell'Opposizione:</strong> Può riguardare un decreto di liquidazione (es. onorari CTU, avvocato in gratuito patrocinio) o un decreto di recupero (somme che lo Stato intende recuperare).</li>
+                    <li><strong>Motivi dell'Opposizione:</strong> Errori di calcolo, mancanza dei presupposti, irregolarità procedurali, prescrizione del credito.</li>
+                    <li><strong>Procedura dell'Opposizione:</strong> Si propone con ricorso al giudice che ha emesso il provvedimento o che sarebbe stato competente. Il ricorso deve essere proposto entro un termine perentorio (solitamente 30 giorni dalla comunicazione).</li>
+                    <li><strong>Effetti dell'Opposizione:</strong> Di norma non sospende l'esecutività del provvedimento, salvo che il giudice, su istanza di parte e ricorrendo gravi motivi, disponga la sospensione.</li>
+                </ul>
+                <div class="mt-6 text-center">
+                    <img src="https://placehold.co/600x300/b3e5fc/0277bd?text=Opposizione+Decreto" alt="" class="rounded-lg shadow-md mx-auto">
+                </div>
+            </section>
+
+            <!-- Slide 25: La Riscossione Coattiva: Ruolo dell'Agenzia delle Entrate-Riscossione -->
+            <section id="slide25" class="bg-white p-8 rounded-lg shadow-md mb-8 section-content">
+                <h2 class="text-3xl font-semibold text-blue-800 mb-4">25. Riscossione Coattiva</h2>
+                <h3 class="text-xl text-gray-700 mb-6">L'Intervento dell'Esattore</h3>
+                <p class="text-gray-600 leading-relaxed mb-6">Se il debitore delle spese di giustizia non provvede al pagamento spontaneo delle somme dovute in seguito al decreto di recupero o all'invito di pagamento, lo Stato si avvale di un sistema di riscossione coattiva, gestito dall'Agenzia delle Entrate-Riscossione (ex Equitalia).</p>
+                <h3 class="text-2xl font-semibold text-gray-800 mb-4">Processo di Riscossione Coattiva</h3>
+                <ul class="list-disc list-inside space-y-2 text-lg text-gray-700 ml-4">
+                    <li><strong>Iscrizione a Ruolo:</strong> Il credito viene iscritto in appositi "ruoli" da parte della cancelleria competente, che li trasmette all'Agenzia delle Entrate-Riscossione.</li>
+                    <li><strong>Notifica della Cartella di Pagamento:</strong> L'Agenzia notifica la cartella, che intima il pagamento delle somme dovute (con interessi, sanzioni e aggi di riscossione) e ha valore di titolo esecutivo.</li>
+                    <li><strong>Procedure di Riscossione Coattiva:</strong> Se il debitore non paga entro 60 giorni, l'Agenzia può attivare pignoramenti (mobiliari, immobiliari, crediti), fermo amministrativo di veicoli, iscrizione di ipoteca legale, o procedure concorsuali.</li>
+                    <li><strong>Opposizione alla Cartella di Pagamento:</strong> Il debitore può opporsi alla cartella per vizi di forma, prescrizione del credito, o contestare la regolarità della notifica.</li>
+                </ul>
+                <div class="mt-6 text-center">
+                    <img src="https://placehold.co/600x300/a7ffeb/004d40?text=Riscossione+Coattiva" alt="" class="rounded-lg shadow-md mx-auto">
+                </div>
+            </section>
+
+            <!-- Slide 26: Spese di Giustizia nel Processo Penale -->
+            <section id="slide26" class="bg-white p-8 rounded-lg shadow-md mb-8 section-content">
+                <h2 class="text-3xl font-semibold text-blue-800 mb-4">26. Spese di Giustizia nel Processo Penale</h2>
+                <h3 class="text-xl text-gray-700 mb-6">Specificità e Peculiarità</h3>
+                <p class="text-gray-600 leading-relaxed mb-6">Il Testo Unico dedica un'intera parte alla disciplina delle spese di giustizia nel processo penale. Sebbene molti principi siano comuni al processo civile, il contesto penale introduce peculiarità significative, soprattutto in relazione alla condanna, al recupero e al mantenimento dei detenuti.</p>
+                <h3 class="text-2xl font-semibold text-gray-800 mb-4">Aspetti Chiave nel Processo Penale</h3>
+                <ul class="list-disc list-inside space-y-2 text-lg text-gray-700 ml-4">
+                    <li><strong>Principio Generale:</strong> Le spese processuali sono anticipate dallo Stato e poste a carico del condannato con la sentenza definitiva.</li>
+                    <li><strong>Condanna alle Spese:</strong> L'imputato condannato è obbligato al pagamento delle spese processuali. Il responsabile civile, se condannato, può essere obbligato in solido. Il querelante può essere condannato se la querela è temeraria.</li>
+                    <li><strong>Spese di Mantenimento dei Detenuti:</strong> Il condannato (o il suo erede) è obbligato a rimborsare allo Stato le spese relative al suo mantenimento in carcere. La riscossione è temperata dalle condizioni economiche del condannato.</li>
+                    <li><strong>Spese per la Custodia di Cose Sequestrate:</strong> Anticipate dallo Stato e recuperate dal condannato, spesso complesse per natura e volume dei beni.</li>
+                    <li><strong>Patrocinio a Spese dello Stato (nel penale):</strong> Le regole sull'ammissione e gli effetti sono le stesse del processo civile, ma con specifiche differenze procedurali (domanda al giudice, verifica più stringente dei requisiti).</li>
+                </ul>
+                <div class="mt-6 text-center">
+                    <img src="https://placehold.co/600x300/ffcdd2/d32f2f?text=Processo+Penale+Spese" alt="" class="rounded-lg shadow-md mx-auto">
+                </div>
+            </section>
+
+            <!-- Slide 27: Spese di Giustizia nel Processo Amministrativo e Contabile -->
+            <section id="slide27" class="bg-white p-8 rounded-lg shadow-md mb-8 section-content">
+                <h2 class="text-3xl font-semibold text-blue-800 mb-4">27. Spese nel Processo Amministrativo e Contabile</h2>
+                <h3 class="text-xl text-gray-700 mb-6">Brevi Cenni e Riferimenti</h3>
+                <p class="text-gray-600 leading-relaxed mb-6">Sebbene il D.P.R. 115/2002 sia principalmente incentrato sul processo civile e penale, molte delle sue disposizioni, in particolare quelle sul Contributo Unificato e sul gratuito patrocinio, trovano applicazione anche nei giudizi amministrativi e contabili. Esistono tuttavia alcune specificità.</p>
+                <h3 class="text-2xl font-semibold text-gray-800 mb-4">Principali Differenze e Analogia</h3>
+                <ul class="list-disc list-inside space-y-2 text-lg text-gray-700 ml-4">
+                    <li><strong>Processo Amministrativo (TAR e Consiglio di Stato):</strong> Obbligo di versamento del CUS (con possibile raddoppio se la domanda è manifestamente infondata). Spese vive e gratuito patrocinio seguono principi analoghi al civile.</li>
+                    <li><strong>Processo Contabile (Corte dei Conti):</strong> Previsto il versamento del CUS. Spese vive e recupero regolati in modo simile. Gratuito patrocinio ammesso.</li>
+                    <li><strong>Processo Tributario (Commissioni Tributarie):</strong> CUS dovuto. Gratuito patrocinio applicabile con proprie specificità.</li>
+                </ul>
+                <p class="text-gray-600 leading-relaxed mt-4">Analogie: I principi di trasparenza, legalità e proporzionalità sono comuni. La gestione amministrativa del recupero delle spese segue procedure simili. Differenze: Le tabelle di riferimento per il CUS e le specificità dei procedimenti (es. il raddoppio del CUS nel processo amministrativo) distinguono questi ambiti dal processo civile ordinario.</p>
+                <div class="mt-6 text-center">
+                    <img src="https://placehold.co/600x300/c5e1a5/558b2f?text=Processi+Amministrativi" alt="" class="rounded-lg shadow-md mx-auto">
+                </div>
+            </section>
+
+            <!-- Slide 28: Il Funzionario di Cancelleria: Ruolo Chiave nella Gestione -->
+            <section id="slide28" class="bg-white p-8 rounded-lg shadow-md mb-8 section-content">
+                <h2 class="text-3xl font-semibold text-blue-800 mb-4">28. Il Funzionario di Cancelleria</h2>
+                <h3 class="text-xl text-gray-700 mb-6">Competenze e Responsabilità</h3>
+                <p class="text-gray-600 leading-relaxed mb-6">Il Funzionario di Cancelleria, o più in generale il personale amministrativo degli Uffici Giudiziari, svolge un ruolo centrale e insostituibile nella gestione quotidiana e nell'applicazione del Testo Unico delle Spese di Giustizia. Le sue competenze spaziano dalla liquidazione alla rendicontazione.</p>
+                <h3 class="text-2xl font-semibold text-gray-800 mb-4">Principali Funzioni</h3>
+                <ul class="list-disc list-inside space-y-2 text-lg text-gray-700 ml-4">
+                    <li><strong>Ricezione del Contributo Unificato:</strong> Verifica del regolare versamento del CUS.</li>
+                    <li><strong>Liquidazione delle Spese Anticipate dallo Stato:</strong> Controllo delle istanze, predisposizione dei decreti di liquidazione e gestione del pagamento.</li>
+                    <li><strong>Registrazione e Tenuta della Contabilità:</strong> Mantenimento dei registri aggiornati relativi a tutte le spese di giustizia.</li>
+                    <li><strong>Predisposizione degli Atti per il Recupero del Credito Erariale:</strong> Calcolo del credito e invio delle informazioni all'Agenzia delle Entrate-Riscossione.</li>
+                    <li><strong>Informazione all'utenza:</strong> Fornisce informazioni a cittadini e avvocati sulle modalità di calcolo e pagamento.</li>
+                </ul>
+                <div class="mt-6 text-center">
+                    <img src="https://placehold.co/600x300/b2eaff/01579b?text=Funzionario+Cancelleria" alt="" class="rounded-lg shadow-md mx-auto">
+                </div>
+            </section>
+
+            <!-- Slide 29: Sanzioni e Irregolarità -->
+            <section id="slide29" class="bg-white p-8 rounded-lg shadow-md mb-8 section-content">
+                <h2 class="text-3xl font-semibold text-blue-800 mb-4">29. Sanzioni e Irregolarità</h2>
+                <h3 class="text-xl text-gray-700 mb-6">Conseguenze della Violazione delle Norme</h3>
+                <p class="text-gray-600 leading-relaxed mb-6">Il Testo Unico in materia di spese di giustizia non si limita a disciplinare gli oneri dovuti, ma prevede anche un sistema di sanzioni per le violazioni delle sue disposizioni, volte a garantire il rispetto degli obblighi e a prevenire condotte elusive o fraudolente.</p>
+                <h3 class="text-2xl font-semibold text-gray-800 mb-4">Principali Tipologie di Sanzioni</h3>
+                <ul class="list-disc list-inside space-y-2 text-lg text-gray-700 ml-4">
+                    <li><strong>Sanzioni Amministrative per omesso o insufficiente pagamento del CUS:</strong> Viene applicata una sanzione pari al doppio dell'importo dovuto, oltre agli interessi legali.</li>
+                    <li><strong>Sanzioni Penali per Falsità nelle Dichiarazioni (Gratuito Patrocinio):</strong> Chi dichiara il falso o omette informazioni rilevanti commette un reato (Art. 125 D.P.R. 115/2002), con pena della reclusione e multa, oltre alla revoca dell'ammissione.</li>
+                    <li><strong>Sanzioni per Condotte Dilatorie o Abusive:</strong> Altre norme processuali (es. Art. 96 c.p.c.) possono prevedere sanzioni per chi ha agito con mala fede o colpa grave.</li>
+                    <li><strong>Irregolarità nella Liquidazione:</strong> Errori o incongruenze possono portare a contenzioso e opposizioni (Art. 170 D.P.R. 115/2002).</li>
+                </ul>
+                <div class="mt-6 text-center">
+                    <img src="https://placehold.co/600x300/ffcdd2/d32f2f?text=Sanzioni+Giustizia" alt="" class="rounded-lg shadow-md mx-auto">
+                </div>
+            </section>
+
+            <!-- Slide 30: Aggiornamenti Normativi e Giurisprudenziali -->
+            <section id="slide30" class="bg-white p-8 rounded-lg shadow-md mb-8 section-content">
+                <h2 class="text-3xl font-semibold text-blue-800 mb-4">30. Aggiornamenti Normativi e Giurisprudenziali</h2>
+                <h3 class="text-xl text-gray-700 mb-6">Dinamismo della Materia</h3>
+                <p class="text-gray-600 leading-relaxed mb-6">Il Testo Unico in materia di spese di giustizia, pur essendo una normativa consolidata, è una materia tutt'altro che statica. È costantemente influenzata da nuovi interventi legislativi e da un'evoluzione giurisprudenziale che ne chiarisce o ne modifica l'interpretazione.</p>
+                <h3 class="text-2xl font-semibold text-gray-800 mb-4">Esempi di Evoluzione</h3>
+                <ul class="list-disc list-inside space-y-2 text-lg text-gray-700 ml-4">
+                    <li><strong>Interventi Legislativi:</strong> Frequenti modifiche agli importi del Contributo Unificato, aggiornamenti biennali dei limiti di reddito per il gratuito patrocinio, introduzione del processo tributario telematico, impatti della Riforma Cartabia.</li>
+                    <li><strong>Evoluzione Giurisprudenziale:</strong> Pronunce della Corte Costituzionale sulla costituzionalità di specifici oneri o limiti, interventi della Corte di Cassazione sulla liquidazione degli onorari dei difensori in gratuito patrocinio, sentenze dei TAR e del Consiglio di Stato sull'applicazione del CUS.</li>
+                </ul>
+                <p class="text-gray-600 leading-relaxed mt-4">Per gli operatori del diritto, è indispensabile un costante aggiornamento sulla normativa e sulla giurisprudenza per applicare correttamente il TU ed evitare errori che possono comportare sanzioni o pregiudizi per i propri assistiti.</p>
+                <div class="mt-6 text-center">
+                    <img src="https://placehold.co/600x300/b2eaff/01579b?text=Aggiornamenti+Giurisprudenza" alt="" class="rounded-lg shadow-md mx-auto">
+                </div>
+            </section>
+
+            <!-- Slide 31: Le Problematiche del Recupero del Credito Erariale -->
+            <section id="slide31" class="bg-white p-8 rounded-lg shadow-md mb-8 section-content">
+                <h2 class="text-3xl font-semibold text-blue-800 mb-4">31. Problematiche del Recupero del Credito Erariale</h2>
+                <h3 class="text-xl text-gray-700 mb-6">Efficienza della Riscossione e Contenzioso</h3>
+                <p class="text-gray-600 leading-relaxed mb-6">Nonostante la chiarezza delle norme del D.P.R. 115/2002 sul recupero delle spese anticipate dallo Stato, l'effettiva riscossione dei crediti erariali in materia di giustizia presenta numerose criticità, che ne compromettono l'efficienza e generano un significativo "magazzino" di crediti inesigibili.</p>
+                <h3 class="text-2xl font-semibold text-gray-800 mb-4">Principali Criticità</h3>
+                <ul class="list-disc list-inside space-y-2 text-lg text-gray-700 ml-4">
+                    <li><strong>Elevato Numero di Posizioni a Ruolo:</strong> La mole di lavoro per le cancellerie e per l'Agenzia delle Entrate-Riscossione è enorme.</li>
+                    <li><strong>Difficile Reperibilità e Solvibilità dei Debitori:</strong> Molti debitori sono in condizioni di difficoltà economica o nullatenenti, rendendo il recupero impossibile o antieconomico.</li>
+                    <li><strong>Tempi Lunghi della Riscossione Coattiva:</strong> Il processo può durare anni, aumentando i costi amministrativi e riducendo le probabilità di successo.</li>
+                    <li><strong>Contenzioso sulla Riscossione:</strong> Frequenti opposizioni alle cartelle di pagamento o ai decreti di recupero rallentano ulteriormente il processo.</li>
+                    <li><strong>Costi Amministrativi:</strong> Le procedure di recupero comportano costi significativi per lo Stato, che in molti casi superano l'ammontare del credito da riscuotere.</li>
+                </ul>
+                <div class="mt-6 text-center">
+                    <img src="https://placehold.co/600x300/ffeb3b/fbc02d?text=Recupero+Crediti" alt="" class="rounded-lg shadow-md mx-auto">
+                </div>
+            </section>
+
+            <!-- Slide 32: Il Gratuito Patrocinio: Bilancio Costi/Benefici e Abusi -->
+            <section id="slide32" class="bg-white p-8 rounded-lg shadow-md mb-8 section-content">
+                <h2 class="text-3xl font-semibold text-blue-800 mb-4">32. Gratuito Patrocinio: Bilancio Costi/Benefici e Abusi</h2>
+                <h3 class="text-xl text-gray-700 mb-6">Sostenibilità e Prevenzione delle Frodi</h3>
+                <p class="text-gray-600 leading-relaxed mb-6">Il Gratuito Patrocinio è un pilastro del diritto di difesa. Tuttavia, la sua gestione comporta un significativo onere per il bilancio dello Stato e, come ogni sistema di welfare, è esposto al rischio di abusi e frodi.</p>
+                <h3 class="text-2xl font-semibold text-gray-800 mb-4">Costi e Strumenti di Contrasto agli Abusi</h3>
+                <ul class="list-disc list-inside space-y-2 text-lg text-gray-700 ml-4">
+                    <li><strong>Costi per lo Stato:</strong> Spese di gestione (onorari avvocati, CTU, spese processuali anticipate) e costi indiretti (personale amministrativo, costi di riscossione).</li>
+                    <li><strong>Casi di Abuso e Frode:</strong> False dichiarazioni reddituali (la più comune), utilizzo strumentale per liti temerarie, rari casi di collusione.</li>
+                    <li><strong>Strumenti di Contrasto agli Abusi:</strong> Controlli della Guardia di Finanza, sanzioni penali per falsità nelle dichiarazioni, revoca dell'ammissione, valutazione della "non manifesta infondatezza", responsabilità degli avvocati.</li>
+                </ul>
+                <div class="mt-6 text-center">
+                    <img src="https://placehold.co/600x300/c7d2fe/4f46e5?text=Costi+e+Abusi" alt="" class="rounded-lg shadow-md mx-auto">
+                </div>
+            </section>
+
+            <!-- Slide 33: L'Impatto delle Spese di Giustizia sull'Accesso alla Giustizia -->
+            <section id="slide33" class="bg-white p-8 rounded-lg shadow-md mb-8 section-content">
+                <h2 class="text-3xl font-semibold text-blue-800 mb-4">33. Impatto delle Spese sull'Accesso alla Giustizia</h2>
+                <h3 class="text-xl text-gray-700 mb-6">Barriere Economiche e Funzione Sociale</h3>
+                <p class="text-gray-600 leading-relaxed mb-6">Il sistema delle spese di giustizia rappresenta un delicato equilibrio tra la necessità di finanziare il sistema giudiziario e il principio costituzionale di garantire a tutti l'accesso alla giustizia. Un'eccessiva onerosità può trasformarsi in una barriera di fatto, limitando l'esercizio dei diritti.</p>
+                <h3 class="text-2xl font-semibold text-gray-800 mb-4">Le Spese come Disincentivo e Contromisure</h3>
+                <ul class="list-disc list-inside space-y-2 text-lg text-gray-700 ml-4">
+                    <li><strong>Le Spese come Disincentivo:</strong> CUS elevato, costi imprevedibili (es. CTU), e tempi lunghi dei processi possono scoraggiare l'avvio della lite.</li>
+                    <li><strong>Il Gratuito Patrocinio come Contromisura:</strong> È la principale risposta, ma ha limiti (requisiti, tempi di ammissione, ritardi nella liquidazione).</li>
+                    <li><strong>La Percezione della Giustizia:</strong> Se la giustizia è percepita come un lusso, si mina la fiducia dei cittadini nelle istituzioni.</li>
+                    <li><strong>Conseguenze Sociali:</strong> Auto-censura, disuguaglianza, aumento del contenzioso sommerso.</li>
+                </ul>
+                <p class="text-gray-600 leading-relaxed mt-4">Il Dilemma della Sostenibilità: Trovare un equilibrio tra la copertura dei costi del sistema giustizia e l'assicurazione di un accesso equo è una sfida costante per il legislatore.</p>
+                <div class="mt-6 text-center">
+                    <img src="https://placehold.co/600x300/a7ffeb/004d40?text=Accesso+Giustizia" alt="" class="rounded-lg shadow-md mx-auto">
+                </div>
+            </section>
+
+            <!-- Slide 34: La Digitalizzazione e le Spese di Giustizia -->
+            <section id="slide34" class="bg-white p-8 rounded-lg shadow-md mb-8 section-content">
+                <h2 class="text-3xl font-semibold text-blue-800 mb-4">34. Digitalizzazione e Spese di Giustizia</h2>
+                <h3 class="text-xl text-gray-700 mb-6">Il Processo Telematico e il Futuro</h3>
+                <p class="text-gray-600 leading-relaxed mb-6">L'avanzamento tecnologico e l'introduzione del Processo Civile Telematico (PCT) e del Processo Penale Telematico (PPT) hanno rivoluzionato non solo le modalità di deposito degli atti, ma anche la gestione e il pagamento delle spese di giustizia, aprendo la strada a un sistema più efficiente e trasparente.</p>
+                <h3 class="text-2xl font-semibold text-gray-800 mb-4">Impatti della Digitalizzazione</h3>
+                <ul class="list-disc list-inside space-y-2 text-lg text-gray-700 ml-4">
+                    <li><strong>Pagamento Telematico del CUS:</strong> Il Sistema PagoPA è diventato lo strumento principale per il versamento telematico del Contributo Unificato e di altri diritti. Vantaggi: maggiore velocità, riduzione degli errori, tracciabilità.</li>
+                    <li><strong>Depositi Telematici e Riduzione dei Costi:</strong> L'eliminazione delle copie cartacee riduce i costi di stampa e trasporto. Le notifiche via PEC hanno drasticamente ridotto l'utilizzo degli ufficiali giudiziari.</li>
+                    <li><strong>Gestione Digitale delle Spese:</strong> I sistemi informatici degli uffici giudiziari (SICID, SICP) consentono una gestione più efficiente, generazione automatica di note e trasmissione elettronica dei dati.</li>
+                    <li><strong>Prospettive Future:</strong> Intelligenza Artificiale per calcoli automatici, Blockchain per tracciabilità, ulteriore dematerializzazione per un sistema completamente paperless.</li>
+                </ul>
+                <div class="mt-6 text-center">
+                    <img src="https://placehold.co/600x300/b2eaff/01579b?text=Digitalizzazione+Giustizia" alt="" class="rounded-lg shadow-md mx-auto">
+                </div>
+            </section>
+
+            <!-- Slide 35: Il Ruolo dell'Avvocato nella Gestione delle Spese -->
+            <section id="slide35" class="bg-white p-8 rounded-lg shadow-md mb-8 section-content">
+                <h2 class="text-3xl font-semibold text-blue-800 mb-4">35. Ruolo dell'Avvocato nella Gestione delle Spese</h2>
+                <h3 class="text-xl text-gray-700 mb-6">Consulenza e Diligenza Professionale</h3>
+                <p class="text-gray-600 leading-relaxed mb-6">L'avvocato non è solo il difensore tecnico del proprio assistito, ma anche un consulente fondamentale in materia di spese di giustizia. La sua diligenza e la sua capacità di informare correttamente il cliente sono essenziali per evitare problemi e garantire una gestione trasparente del contenzioso.</p>
+                <h3 class="text-2xl font-semibold text-gray-800 mb-4">Doveri e Competenze dell'Avvocato</h3>
+                <ul class="list-disc list-inside space-y-2 text-lg text-gray-700 ml-4">
+                    <li><strong>Dovere di Informazione al Cliente:</strong> Informare il cliente sui costi prevedibili della lite (onorari, CUS, spese vive, spese di soccombenza) e sui costi imprevisti.</li>
+                    <li><strong>Corretta Imputazione e Gestione delle Spese:</strong> Assicurarsi che il CUS sia versato correttamente, gestire l'anticipazione delle spese vive e conservare la documentazione.</li>
+                    <li><strong>Assistenza nel Gratuito Patrocinio:</strong> Aiutare il cliente a verificare i requisiti, predisporre la domanda, informare sugli obblighi e presentare l'istanza di liquidazione degli onorari.</li>
+                    <li><strong>Consulenza sulla Convenienza Economica della Lite:</strong> Valutare non solo la fondatezza giuridica, ma anche la convenienza economica di un'azione legale.</li>
+                </ul>
+                <div class="mt-6 text-center">
+                    <img src="https://placehold.co/600x300/ffecb3/ff8f00?text=Ruolo+Avvocato" alt="" class="rounded-lg shadow-md mx-auto">
+                </div>
+            </section>
+
+            <!-- Slide 36: Questioni di Competenza e Ripartizione Funzionale -->
+            <section id="slide36" class="bg-white p-8 rounded-lg shadow-md mb-8 section-content">
+                <h2 class="text-3xl font-semibold text-blue-800 mb-4">36. Questioni di Competenza e Ripartizione Funzionale</h2>
+                <h3 class="text-xl text-gray-700 mb-6">Cancellerie, Magistero, Agenzia delle Entrate</h3>
+                <p class="text-gray-600 leading-relaxed mb-6">La gestione delle spese di giustizia non è un compito monolitico, ma coinvolge una pluralità di attori istituzionali, ognuno con proprie competenze e responsabilità specifiche. La loro interazione e il coordinamento sono cruciali per l'efficienza del sistema.</p>
+                <h3 class="text-2xl font-semibold text-gray-800 mb-4">Attori e Competenze</h3>
+                <ul class="list-disc list-inside space-y-2 text-lg text-gray-700 ml-4">
+                    <li><strong>Magistrato (Giudice):</strong> Ruolo di supervisione, autorizzazione e decisione (es. autorizza spese straordinarie, nomina CTU, decide su ammissione/revoca gratuito patrocinio, condanna alle spese).</li>
+                    <li><strong>Cancelleria (Funzionari di Cancelleria):</strong> Ruolo amministrativo e di esecuzione (es. ricezione CUS, calcolo e liquidazione spese, gestione registri, predisposizione atti per recupero).</li>
+                    <li><strong>Consigli dell'Ordine degli Avvocati:</strong> Delibera sulle domande di ammissione al gratuito patrocinio (nel civile e amministrativo) e cura la tenuta degli elenchi dei difensori abilitati.</li>
+                    <li><strong>Avvocatura dello Stato:</strong> Difende lo Stato in giudizio e assiste gli uffici giudiziari nel contenzioso relativo alle spese.</li>
+                    <li><strong>Agenzia delle Entrate-Riscossione (ex Equitalia):</strong> Recupero coattivo dei crediti erariali (riceve i ruoli e procede alla riscossione).</li>
+                </ul>
+                <p class="text-gray-600 leading-relaxed mt-4">La molteplicità di attori implica una notevole complessità amministrativa. La mancanza di un coordinamento efficace o di flussi informativi rapidi può generare rallentamenti, errori e inefficienze.</p>
+                <div class="mt-6 text-center">
+                    <img src="https://placehold.co/600x300/b2ebf2/006064?text=Ripartizione+Funzionale" alt="" class="rounded-lg shadow-md mx-auto">
+                </div>
+            </section>
+
+            <!-- Slide 37: Esempi Pratici e Case Studies Complessi -->
+            <section id="slide37" class="bg-white p-8 rounded-lg shadow-md mb-8 section-content">
+                <h2 class="text-3xl font-semibold text-blue-800 mb-4">37. Esempi Pratici e Case Studies Complessi</h2>
+                <h3 class="text-xl text-gray-700 mb-6">Applicazione delle Norme a Scenari Reali</h3>
+                <p class="text-gray-600 leading-relaxed mb-6">Per consolidare la comprensione del Testo Unico, è utile analizzare scenari pratici, anche complessi, che mettano in luce le sfide interpretative e applicative delle norme sulle spese di giustizia.</p>
+                <h3 class="text-2xl font-semibold text-gray-800 mb-4">Case Studies</h3>
+                <ul class="list-disc list-inside space-y-4 text-lg text-gray-700 ml-4">
+                    <li><strong>Case Study 1: Valore Indeterminato e CUS Variabile.</strong>
+                        <p class="text-sm text-gray-500 italic ml-6">Scenario: Causa di risarcimento danni con valore indeterminato. Quesito: Come si ricalcola il CUS se il danno accertato è più elevato? Soluzione: La parte è tenuta a integrare il CUS entro un certo termine, pena sanzioni.</p>
+                    </li>
+                    <li><strong>Case Study 2: Il Gratuito Patrocinio e la Condanna della Controparte Nullatenente.</strong>
+                        <p class="text-sm text-gray-500 italic ml-6">Scenario: Parte ammessa al gratuito patrocinio vince contro un nullatenente. Quesito: Lo Stato recupererà le spese? Soluzione: Lo Stato avvierà il recupero, ma se il soccombente è nullatenente, il credito resterà inesigibile, a carico del bilancio dello Stato.</p>
+                    </li>
+                    <li><strong>Case Study 3: Opposizione al Decreto di Liquidazione CTU per Inattività.</strong>
+                        <p class="text-sm text-gray-500 italic ml-6">Scenario: Una parte contesta l'onorario di un CTU per lavoro insufficiente. Quesito: Quali le vie di ricorso? Soluzione: La parte può proporre opposizione ex Art. 170 D.P.R. 115/2002 al giudice, contestando la congruità dell'onorario.</p>
+                    </li>
+                </ul>
+                <div class="mt-6 text-center">
+                    <img src="https://placehold.co/600x300/bbdefb/1a237e?text=Case+Studies+Legali" alt="" class="rounded-lg shadow-md mx-auto">
+                </div>
+            </section>
+
+            <!-- Slide 38: Riforma Cartabia e Impatto sul TU Spese di Giustizia -->
+            <section id="slide38" class="bg-white p-8 rounded-lg shadow-md mb-8 section-content">
+                <h2 class="text-3xl font-semibold text-blue-800 mb-4">38. Riforma Cartabia e Impatto sul TU Spese di Giustizia</h2>
+                <h3 class="text-xl text-gray-700 mb-6">Le Ultime Novità Legislative</h3>
+                <p class="text-gray-600 leading-relaxed mb-6">La Riforma del processo civile e penale (c.d. Riforma Cartabia, D.Lgs. 10 ottobre 2022, n. 149 e D.Lgs. 10 ottobre 2022, n. 150) ha introdotto significative modifiche al nostro ordinamento processuale. Alcune di queste innovazioni hanno un impatto diretto o indiretto anche sul Testo Unico in materia di spese di giustizia.</p>
+                <h3 class="text-2xl font-semibold text-gray-800 mb-4">Principali Impatti</h3>
+                <ul class="list-disc list-inside space-y-2 text-lg text-gray-700 ml-4">
+                    <li><strong>Processo Civile Telematico (PTC) e Digitalizzazione:</strong> Rafforzamento del pagamento telematico del CUS e dei diritti di copia tramite PagoPA, maggiore spinta alla dematerializzazione.</li>
+                    <li><strong>Giustizia Riparativa e Mediazione:</strong> Promozione di strumenti che possono evitare il contenzioso giudiziario e quindi il pagamento del CUS. Previste agevolazioni fiscali per la mediazione.</li>
+                    <li><strong>Processo Penale Telematico (PPT):</strong> Analoga gestione telematica delle spese e specifiche disposizioni per il patrocinio a spese dello Stato nel PPT.</li>
+                    <li><strong>Modifiche al Patrocinio a Spese dello Stato:</strong> Riorganizzazione di alcuni aspetti relativi al gratuito patrocinio nel penale.</li>
+                    <li><strong>Accelerazione dei Processi:</strong> Tempi più brevi significano meno costi di gestione per lo Stato e un più rapido recupero dei crediti erariali.</li>
+                </ul>
+                <div class="mt-6 text-center">
+                    <img src="https://placehold.co/600x300/c7d2fe/4f46e5?text=Riforma+Cartabia" alt="" class="rounded-lg shadow-md mx-auto">
+                </div>
+            </section>
+
+            <!-- Slide 39: Domande e Risposte Aperte -->
+            <section id="slide39" class="bg-white p-8 rounded-lg shadow-md mb-8 section-content">
+                <h2 class="text-3xl font-semibold text-blue-800 mb-4">39. Domande e Risposte Aperte</h2>
+                <h3 class="text-xl text-gray-700 mb-6">Spazio al Dibattito</h3>
+                <p class="text-gray-600 leading-relaxed mb-6">Questo è il momento dedicato a voi, colleghi e futuri professionisti. La materia delle spese di giustizia è complessa e ricca di sfumature. Sono qui per chiarire dubbi, approfondire aspetti specifici o discutere casistiche particolari che vi sono capitate o che vi incuriosiscono.</p>
+                <h3 class="text-2xl font-semibold text-gray-800 mb-4">Possibili Aree di Discussione</h3>
+                <ul class="list-disc list-inside space-y-2 text-lg text-gray-700 ml-4">
+                    <li>Casi concreti di calcolo del CUS.</li>
+                    <li>Problematiche nella liquidazione di CTU o spese testimoni.</li>
+                    <li>Difficoltà nella gestione del gratuito patrocinio.</li>
+                    <li>Casi di opposizione a decreti di recupero.</li>
+                    <li>Proposte per migliorare il sistema.</li>
+                    <li>Dubbi su recenti pronunce giurisprudenziali.</li>
+                </ul>
+                <p class="text-gray-600 leading-relaxed mt-4">Invito i partecipanti a porre domande, a condividere esperienze o a sollevare problematiche che ritengono rilevanti. Cercherò di rispondere in modo esaustivo, attingendo alla mia esperienza pratica e alla conoscenza normativa.</p>
+                <div class="mt-6 text-center">
+                    <img src="https://placehold.co/600x300/ffecb3/ff8f00?text=Domande+e+Dibattito" alt="" class="rounded-lg shadow-md mx-auto">
+                </div>
+            </section>
+
+            <!-- Slide 40: Conclusioni e Prospettive Future -->
+            <section id="slide40" class="bg-white p-8 rounded-lg shadow-md mb-8 section-content">
+                <h2 class="text-3xl font-semibold text-blue-800 mb-4">40. Conclusioni e Prospettive Future</h2>
+                <h3 class="text-xl text-gray-700 mb-6">Sintesi e Riflessioni Finali</h3>
+                <p class="text-gray-600 leading-relaxed mb-6">Abbiamo percorso le complessità del Testo Unico in materia di spese di giustizia, analizzandone la struttura, le tipologie di spesa, il ruolo cruciale del gratuito patrocinio e le sfide del recupero. È una disciplina in continua evoluzione, che riflette le esigenze di un sistema giudiziario moderno.</p>
+                <h3 class="text-2xl font-semibold text-gray-800 mb-4">Sintesi dei Concetti Chiave</h3>
+                <ul class="list-disc list-inside space-y-2 text-lg text-gray-700 ml-4">
+                    <li>Il D.P.R. 115/2002 è uno strumento di riordino e razionalizzazione delle spese di giustizia.</li>
+                    <li>Il Contributo Unificato è la voce principale di entrata, correlata al valore e al tipo di causa.</li>
+                    <li>Il Gratuito Patrocinio è una garanzia costituzionale per l'accesso alla giustizia dei non abbienti, ma comporta oneri significativi per lo Stato.</li>
+                    <li>Il recupero dei crediti erariali è un processo complesso e spesso inefficiente, fonte di criticità per il bilancio pubblico.</li>
+                    <li>La digitalizzazione sta trasformando la gestione delle spese, migliorando efficienza e trasparenza.</li>
+                    <li>Il ruolo degli operatori del diritto (avvocati, cancellieri, giudici) è fondamentale per la corretta applicazione e gestione.</li>
+                </ul>
+                <h3 class="text-2xl font-semibold text-gray-800 mb-4 mt-6">Prospettive Future</h3>
+                <ul class="list-disc list-inside space-y-2 text-lg text-gray-700 ml-4">
+                    <li>Maggiore efficienza della riscossione e sostenibilità del Gratuito Patrocinio.</li>
+                    <li>Piena digitalizzazione di tutte le procedure di gestione e pagamento delle spese.</li>
+                    <li>Revisione periodica degli importi e dei parametri, e formazione continua degli operatori.</li>
+                </ul>
+                <p class="text-gray-600 leading-relaxed mt-4">Messaggio Finale: Le spese di giustizia non sono solo un mero onere economico, ma un elemento essenziale che incide sulla funzionalità, sull'accessibilità e sulla percezione di equità del nostro sistema giudiziario. Comprendere e gestire correttamente questa materia è un dovere professionale e civico. Grazie per l'attenzione!</p>
+                <div class="mt-6 text-center">
+                    <img src="https://placehold.co/600x300/c5e1a5/558b2f?text=Conclusioni+e+Futuro" alt="" class="rounded-lg shadow-md mx-auto">
+                </div>
+            </section>
+
+            <!-- QUIZ INTERATTIVO -->
+            <section id="quiz" class="mb-12 section-content">
+                <h2 class="text-4xl font-extrabold text-gray-900 mb-6 border-b-4 border-blue-500 pb-2">Quiz Interattivo sul Testo Unico Spese di Giustizia</h2>
+
+                <div class="quiz-container">
+                    <div id="quiz-area">
+                        <p class="text-sm text-gray-500 mb-2">Domanda <span id="current-question-number">1</span> di <span id="total-questions"></span></p>
+                        <div class="progress-bar-container mb-4">
+                            <div id="progress-bar" class="progress-bar"></div>
+                        </div>
+                        <h3 id="question-text" class="text-2xl font-semibold text-gray-800 mb-6"></h3>
+                        <div id="options-container" class="space-y-4">
+                            <!-- Options will be loaded here by JavaScript -->
+                        </div>
+                        <div class="flex justify-between mt-8 flex-wrap gap-4"> <!-- Added flex-wrap and gap for responsiveness -->
+                            <button id="prev-question-btn" class="px-6 py-3 bg-gray-300 text-gray-800 font-semibold rounded-lg shadow hover:bg-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-opacity-50 transition duration-200 ease-in-out flex-1 min-w-[120px]">Precedente</button>
+                            <button id="restart-quiz-during-btn" class="px-6 py-3 bg-purple-600 text-white font-semibold rounded-lg shadow hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-opacity-50 transition duration-200 ease-in-out flex-1 min-w-[120px]">Ricomincia Quiz</button>
+                            <button id="end-quiz-btn" class="px-6 py-3 bg-red-600 text-white font-semibold rounded-lg shadow hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-opacity-50 transition duration-200 ease-in-out flex-1 min-w-[120px]">Termina Quiz</button>
+                            <button id="next-question-btn" class="px-6 py-3 bg-blue-600 text-white font-semibold rounded-lg shadow hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50 transition duration-200 ease-in-out flex-1 min-w-[120px]">Successiva</button>
+                        </div>
+                    </div>
+
+                    <div id="quiz-results" class="hidden text-center mt-8">
+                        <h3 class="text-3xl font-bold text-gray-900 mb-4">Risultati del Quiz</h3>
+                        <p class="text-xl text-gray-700 mb-6">Hai risposto correttamente a <span id="score"></span> domande su <span id="total-results-questions"></span>.</p>
+                        <div class="flex justify-center space-x-4 flex-wrap gap-4">
+                            <button id="review-quiz-btn" class="px-6 py-3 bg-green-600 text-white font-semibold rounded-lg shadow hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-opacity-50 transition duration-200 ease-in-out">Rivedi Risposte</button>
+                            <button id="restart-quiz-btn" class="px-6 py-3 bg-purple-600 text-white font-semibold rounded-lg shadow hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-opacity-50 transition duration-200 ease-in-out">Ricomincia Quiz</button>
+                        </div>
+                    </div>
+
+                    <div id="review-area" class="hidden mt-8">
+                        <h3 class="text-3xl font-bold text-gray-900 mb-6 text-center">Riepilogo delle Risposte Date</h3>
+                        <div id="review-questions-container" class="space-y-6">
+                            <!-- Review items will be loaded here -->
+                        </div>
+                        <div class="flex justify-center mt-8">
+                            <button id="restart-quiz-from-review-btn" class="px-6 py-3 bg-purple-600 text-white font-semibold rounded-lg shadow hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-opacity-50 transition duration-200 ease-in-out">Ricomincia Quiz</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Fine del QUIZ INTERATTIVO -->
+
+        </main>
+    </div>
+
+    <script>
+        // Sidebar Toggle for Mobile
+        const sidebar = document.getElementById('sidebar');
+        const sidebarToggleOpen = document.getElementById('sidebar-toggle-open');
+        const sidebarToggleClose = document.getElementById('sidebar-toggle-close');
+
+        if (sidebarToggleOpen) {
+            sidebarToggleOpen.addEventListener('click', () => {
+                sidebar.classList.remove('-translate-x-full');
+            });
+        }
+        if (sidebarToggleClose) {
+            sidebarToggleClose.addEventListener('click', () => {
+                sidebar.classList.add('-translate-x-full');
+            });
+        }
+
+        // Close sidebar when a link is clicked on mobile
+        document.querySelectorAll('#sidebar a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth < 768) { // Only on mobile
+                    sidebar.classList.add('-translate-x-full');
+                }
+            });
+        });
+
+        // Section visibility and active class based on scroll
+        const sections = document.querySelectorAll('.section-content');
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1 // Adjust as needed, percentage of section visible to trigger
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                } else {
+                    entry.target.classList.remove('active'); // Optional: remove if scrolled out
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+
+        // QUIZ LOGIC
+        const quizQuestions = [
+            {
+                question: "Qual è l'obiettivo principale del D.P.R. 30 maggio 2002, n. 115?",
+                options: [
+                    "Regolare solo le spese del processo penale.",
+                    "Semplificare e riordinare la disciplina delle spese processuali.",
+                    "Introdurre nuove tasse per l'accesso alla giustizia.",
+                    "Abolire tutte le spese processuali."
+                ],
+                answer: "Semplificare e riordinare la disciplina delle spese processuali."
+            },
+            {
+                question: "Quale principio fondamentale stabilisce che le spese devono essere proporzionate all'attività svolta?",
+                options: [
+                    "Principio di Onnicomprensività.",
+                    "Principio di Trasparenza.",
+                    "Principio di Proporzionalità.",
+                    "Principio di Gratuità."
+                ],
+                answer: "Principio di Proporzionalità."
+            },
+            {
+                question: "Il Testo Unico Spese di Giustizia si applica anche ai processi amministrativi?",
+                options: [
+                    "No, solo a quelli civili e penali.",
+                    "Sì, ma solo per i ricorsi al Consiglio di Stato.",
+                    "Sì, include ricorsi al TAR e al Consiglio di Stato.",
+                    "Solo per i ricorsi d'urgenza."
+                ],
+                answer: "Sì, include ricorsi al TAR e al Consiglio di Stato."
+            },
+            {
+                question: "In quale ambito i processi sono generalmente esenti dal pagamento delle spese di giustizia per il lavoratore?",
+                options: [
+                    "Processi tributari.",
+                    "Processi in materia di lavoro e previdenza.",
+                    "Processi di esecuzione forzata.",
+                    "Processi cautelari."
+                ],
+                answer: "Processi in materia di lavoro e previdenza."
+            },
+            {
+                question: "Qual è il requisito reddituale per l'ammissione al Patrocinio a Spese dello Stato?",
+                options: [
+                    "Non vi è un limite di reddito.",
+                    "Il reddito imponibile deve essere superiore a una soglia stabilita.",
+                    "Il reddito imponibile del richiedente e dei familiari conviventi deve essere inferiore a una soglia stabilita annualmente.",
+                    "Solo il reddito del richiedente è considerato."
+                ],
+                answer: "Il reddito imponibile del richiedente e dei familiari conviventi deve essere inferiore a una soglia stabilita annualmente."
+            },
+            {
+                question: "Quale è la spesa più rilevante nei processi civili e amministrativi, che varia in base al valore della causa?",
+                options: [
+                    "Diritti di copia.",
+                    "Indennità di testimonianza.",
+                    "Contributo Unificato.",
+                    "Spese di trasferta."
+                ],
+                answer: "Contributo Unificato."
+            },
+            {
+                question: "In caso di condanna alle spese, chi è di norma chiamato al rimborso delle spese anticipate dalla parte vittoriosa?",
+                options: [
+                    "Lo Stato.",
+                    "La parte vittoriosa stessa.",
+                    "La parte soccombente.",
+                    "Il giudice."
+                ],
+                answer: "La parte soccombente."
+            },
+            {
+                question: "Quale ufficio è deputato alla gestione e riscossione delle spese processuali in ogni tribunale?",
+                options: [
+                    "Ufficio Protocollo.",
+                    "Cancelleria Civile.",
+                    "Ufficio Spese di Giustizia.",
+                    "Ufficio Notifiche."
+                ],
+                answer: "Ufficio Spese di Giustizia."
+            },
+            {
+                question: "Cosa si intende per 'registrazione a debito'?",
+                options: [
+                    "Il pagamento immediato di tutte le spese.",
+                    "Un meccanismo che permette allo Stato di anticipare le spese processuali.",
+                    "L'annullamento delle spese processuali.",
+                    "Un'operazione contabile interna che non ha effetti esterni."
+                ],
+                answer: "Un meccanismo che permette allo Stato di anticipare le spese processuali."
+            },
+            {
+                question: "Qual è l'importanza di consultare sempre le versioni aggiornate del D.P.R. 115/2002?",
+                options: [
+                    "Non è importante, la normativa è fissa.",
+                    "Le versioni aggiornate contengono solo errori.",
+                    "Gli importi e le condizioni possono variare nel tempo.",
+                    "Solo per scopi accademici."
+                ],
+                answer: "Gli importi e le condizioni possono variare nel tempo."
+            },
+            {
+                question: "Quale tipo di spesa è rimborsabile alle Forze dell'Ordine per l'impiego di mezzi speciali o attrezzature tecniche nelle indagini?",
+                options: [
+                    "Spese di rappresentanza.",
+                    "Spese per materiali e attrezzature specifiche.",
+                    "Spese di vitto e alloggio illimitate.",
+                    "Spese per l'acquisto di armamenti personali."
+                ],
+                answer: "Spese per materiali e attrezzature specifiche."
+            },
+            {
+                question: "Chi è responsabile della conservazione e gestione dei beni sottoposti a sequestro giudiziario?",
+                options: [
+                    "L'Agenzia delle Entrate.",
+                    "Il Pubblico Ministero.",
+                    "Il custode giudiziario.",
+                    "Il proprietario del bene senza oneri."
+                ],
+                answer: "Il custode giudiziario."
+            },
+            {
+                question: "Le spese straordinarie, per essere rimborsabili, richiedono quasi sempre:",
+                options: [
+                    "Il consenso di tutte le parti.",
+                    "Una preventiva autorizzazione del giudice o dell'autorità giudiziaria.",
+                    "Una richiesta formale all'Agenzia delle Entrate.",
+                    "Che siano inferiori a un determinato importo."
+                ],
+                answer: "Una preventiva autorizzazione del giudice o dell'autorità giudiziaria."
+            },
+            {
+                question: "L'Articolo 24, comma 3, della Costituzione italiana è la base per quale istituto?",
+                options: [
+                    "Il Contributo Unificato.",
+                    "Le spese di notifica.",
+                    "Il Gratuito Patrocinio.",
+                    "La riscossione coattiva."
+                ],
+                answer: "Il Gratuito Patrocinio."
+            },
+            {
+                question: "Quale delle seguenti non è una causa di revoca obbligatoria del Gratuito Patrocinio?",
+                options: [
+                    "Falsità o incompletezza delle dichiarazioni reddituali.",
+                    "Superamento del limite di reddito.",
+                    "Variazione dell'avvocato difensore.",
+                    "Mancanza delle condizioni per l'ammissione."
+                ],
+                answer: "Variazione dell'avvocato difensore."
+            },
+            {
+                question: "Gli onorari dell'avvocato in Gratuito Patrocinio sono liquidati con una riduzione del:",
+                options: [
+                    "10%",
+                    "25%",
+                    "50%",
+                    "75%"
+                ],
+                answer: "50%"
+            },
+            {
+                question: "Se la parte vittoriosa era ammessa al Gratuito Patrocinio, il recupero delle spese dal soccombente non ammesso avviene a favore di chi?",
+                options: [
+                    "Della parte vittoriosa.",
+                    "Dell'avvocato della parte vittoriosa.",
+                    "Dello Stato.",
+                    "Di un fondo di beneficenza."
+                ],
+                answer: "Dello Stato."
+            },
+            {
+                question: "Qual è il termine di prescrizione ordinaria per i crediti erariali in materia di spese di giustizia?",
+                options: [
+                    "Un anno.",
+                    "Cinque anni.",
+                    "Dieci anni.",
+                    "Vent'anni."
+                ],
+                answer: "Dieci anni."
+            },
+            {
+                question: "Nel processo penale, chi è obbligato al pagamento delle spese processuali con la sentenza definitiva?",
+                options: [
+                    "Il Pubblico Ministero.",
+                    "Il condannato.",
+                    "Il prosciolto.",
+                    "La parte civile."
+                ],
+                answer: "Il condannato."
+            },
+            {
+                question: "Nel processo amministrativo, il CUS può essere raddoppiato se:",
+                options: [
+                    "La causa è di valore elevato.",
+                    "La domanda è manifestamente infondata.",
+                    "Il ricorso è presentato da una persona giuridica.",
+                    "Non si è pagato il CUS iniziale."
+                ],
+                answer: "La domanda è manifestamente infondata."
+            },
+            {
+                question: "Quale figura professionale è il 'motore' della gestione delle spese in cancelleria, occupandosi di liquidazione e predisposizione dei decreti?",
+                options: [
+                    "Il Giudice.",
+                    "L'Avvocato.",
+                    "Il Funzionario di Cancelleria.",
+                    "L'Ufficiale Giudiziario."
+                ],
+                answer: "Il Funzionario di Cancelleria."
+            },
+            {
+                question: "Quale sanzione amministrativa è prevista per l'omesso o insufficiente pagamento del Contributo Unificato?",
+                options: [
+                    "Una multa fissa di € 100.",
+                    "Il doppio dell'importo dovuto, oltre interessi.",
+                    "La revoca del processo.",
+                    "Nessuna sanzione, solo il recupero dell'importo."
+                ],
+                answer: "Il doppio dell'importo dovuto, oltre interessi."
+            },
+            {
+                question: "La Riforma Cartabia ha incentivato l'uso di quale strumento per il pagamento telematico del CUS?",
+                options: [
+                    "Bonifico bancario tradizionale.",
+                    "Assegno circolare.",
+                    "Sistema PagoPA.",
+                    "Contanti in cancelleria."
+                ],
+                answer: "Sistema PagoPA."
+            },
+            {
+                question: "Qual è uno dei principali doveri dell'avvocato nei confronti del cliente in materia di spese di giustizia?",
+                options: [
+                    "Garantire la vittoria della causa.",
+                    "Non informare sui costi per non spaventare il cliente.",
+                    "Informare il cliente sui costi prevedibili della lite.",
+                    "Pagare personalmente tutte le spese del cliente."
+                ],
+                answer: "Informare il cliente sui costi prevedibili della lite."
+            },
+            {
+                question: "Quale ente è responsabile del recupero coattivo dei crediti erariali in materia di spese di giustizia?",
+                options: [
+                    "Il Ministero della Giustizia.",
+                    "La Banca d'Italia.",
+                    "L'Agenzia delle Entrate-Riscossione.",
+                    "La Polizia di Stato."
+                ],
+                answer: "L'Agenzia delle Entrate-Riscossione."
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let userAnswers = new Array(quizQuestions.length).fill(null);
+        let score = 0;
+        let quizEnded = false;
+
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const currentQuestionNumber = document.getElementById('current-question-number');
+        const totalQuestions = document.getElementById('total-questions');
+        const progressBar = document.getElementById('progress-bar');
+        const quizArea = document.getElementById('quiz-area');
+        const quizResults = document.getElementById('quiz-results');
+        const scoreDisplay = document.getElementById('score');
+        const totalResultsQuestions = document.getElementById('total-results-questions');
+        const prevQuestionBtn = document.getElementById('prev-question-btn');
+        const nextQuestionBtn = document.getElementById('next-question-btn');
+        const endQuizBtn = document.getElementById('end-quiz-btn');
+        const reviewQuizBtn = document.getElementById('review-quiz-btn');
+        const restartQuizBtn = document.getElementById('restart-quiz-btn'); // Button after quiz ends
+        const restartQuizDuringBtn = document.getElementById('restart-quiz-during-btn'); // Button during quiz
+        const reviewArea = document.getElementById('review-area');
+        const reviewQuestionsContainer = document.getElementById('review-questions-container');
+        const restartQuizFromReviewBtn = document.getElementById('restart-quiz-from-review-btn'); // New button for review area
+
+        totalQuestions.textContent = quizQuestions.length;
+        totalResultsQuestions.textContent = quizQuestions.length;
+
+        function loadQuestion() {
+            if (quizEnded) return;
+
+            const currentQuestion = quizQuestions[currentQuestionIndex];
+            questionText.textContent = currentQuestion.question;
+            optionsContainer.innerHTML = '';
+            currentQuestionNumber.textContent = currentQuestionIndex + 1;
+            updateProgressBar();
+
+            currentQuestion.options.forEach((option) => {
+                const optionItem = document.createElement('label');
+                optionItem.className = 'option-item block';
+                const radioInput = document.createElement('input');
+                radioInput.type = 'radio';
+                radioInput.name = 'quiz-option';
+                radioInput.value = option;
+                radioInput.className = 'w-5 h-5 text-blue-600 border-gray-300 focus:ring-blue-500';
+                if (userAnswers[currentQuestionIndex] === option) {
+                    radioInput.checked = true;
+                    optionItem.classList.add('selected');
+                }
+                
+                const spanText = document.createElement('span');
+                spanText.className = 'ml-3 text-lg text-gray-800';
+                spanText.textContent = option;
+
+                optionItem.appendChild(radioInput);
+                optionItem.appendChild(spanText);
+                
+                optionItem.addEventListener('click', (event) => {
+                    // Prevent the click on the label from re-toggling the radio if it's already checked
+                    if (radioInput.checked && userAnswers[currentQuestionIndex] === option) {
+                        event.preventDefault();
+                        return;
+                    }
+                    selectOption(option, optionItem);
+                });
+                optionsContainer.appendChild(optionItem);
+            });
+
+            prevQuestionBtn.disabled = currentQuestionIndex === 0;
+            // Next button is enabled if an answer is selected for the current question, or if it's not the last question
+            nextQuestionBtn.disabled = userAnswers[currentQuestionIndex] === null && currentQuestionIndex < quizQuestions.length -1;
+            
+            if (currentQuestionIndex === quizQuestions.length - 1) {
+                nextQuestionBtn.textContent = 'Mostra Risultati';
+            } else {
+                nextQuestionBtn.textContent = 'Successiva';
+            }
+        }
+
+        function selectOption(selectedOptionValue, clickedItem) {
+            userAnswers[currentQuestionIndex] = selectedOptionValue;
+            const allOptions = optionsContainer.querySelectorAll('.option-item');
+            allOptions.forEach(item => item.classList.remove('selected'));
+            clickedItem.classList.add('selected');
+            nextQuestionBtn.disabled = false; // Enable next button once an answer is selected
+        }
+
+        function updateProgressBar() {
+            const progress = ((currentQuestionIndex + 1) / quizQuestions.length) * 100;
+            progressBar.style.width = `${progress}%`;
+        }
+
+        function calculateScore() {
+            score = 0;
+            quizQuestions.forEach((q, index) => {
+                if (userAnswers[index] === q.answer) {
+                    score++;
+                }
+            });
+        }
+
+        function showResults() {
+            quizEnded = true;
+            calculateScore();
+            scoreDisplay.textContent = score;
+            quizArea.classList.add('hidden');
+            quizResults.classList.remove('hidden'); // Show quiz results
+            reviewArea.classList.add('hidden'); // Ensure review area is hidden
+            
+            // Hide buttons specific to active quiz
+            prevQuestionBtn.style.display = 'none';
+            nextQuestionBtn.style.display = 'none';
+            endQuizBtn.style.display = 'none';
+            restartQuizDuringBtn.style.display = 'none'; 
+            
+            // Ensure the restart button in quiz results is visible
+            restartQuizBtn.style.display = 'inline-block';
+            // Hide the restart button from review area if it was visible
+            restartQuizFromReviewBtn.style.display = 'none';
+        }
+
+        function reviewAnswers() {
+            quizResults.classList.add('hidden'); // Hide quiz results
+            reviewArea.classList.remove('hidden'); // Show review area
+            reviewQuestionsContainer.innerHTML = '';
+
+            // Ensure the restart button from review area is visible
+            restartQuizFromReviewBtn.style.display = 'inline-block';
+            // Hide the restart button from quiz results if it was visible
+            restartQuizBtn.style.display = 'none';
+
+            quizQuestions.forEach((q, index) => {
+                const userAnswer = userAnswers[index];
+                // Mostra solo le domande a cui è stata data una risposta
+                if (userAnswer !== null) {
+                    const reviewItem = document.createElement('div');
+                    reviewItem.className = 'review-item';
+                    const isCorrect = userAnswer === q.answer;
+
+                    reviewItem.classList.add(isCorrect ? 'correct' : 'incorrect');
+
+                    reviewItem.innerHTML = `
+                        <p class="font-semibold text-lg mb-2">${index + 1}. ${q.question}</p>
+                        <p class="text-gray-700">La tua risposta: <span class="font-medium ${isCorrect ? 'text-green-700' : 'text-red-700'}">${userAnswer}</span></p>
+                        <p class="text-gray-700">Risposta corretta: <span class="font-medium text-blue-700">${q.answer}</span></p>
+                        <div class="mt-2 text-sm ${isCorrect ? 'text-green-600' : 'text-red-600'}">
+                            ${isCorrect ? '<i class="fas fa-check-circle review-item-icon"></i> Corretta' : '<i class="fas fa-times-circle review-item-icon"></i> Sbagliata'}
+                        </div>
+                    `;
+                    reviewQuestionsContainer.appendChild(reviewItem);
+                }
+            });
+        }
+
+        function restartQuiz() {
+            currentQuestionIndex = 0;
+            userAnswers = new Array(quizQuestions.length).fill(null);
+            score = 0;
+            quizEnded = false;
+
+            quizResults.classList.add('hidden');
+            reviewArea.classList.add('hidden');
+            quizArea.classList.remove('hidden'); // Show quiz area again
+            
+            // Ensure all quiz control buttons are visible and correctly styled for active quiz
+            prevQuestionBtn.style.display = 'inline-block';
+            nextQuestionBtn.style.display = 'inline-block';
+            endQuizBtn.style.display = 'inline-block';
+            restartQuizDuringBtn.style.display = 'inline-block'; // Show the during-quiz restart button
+
+            // Hide restart buttons from results/review sections
+            restartQuizBtn.style.display = 'none';
+            restartQuizFromReviewBtn.style.display = 'none';
+
+            nextQuestionBtn.textContent = 'Successiva'; // Reset button text
+
+            loadQuestion();
+            // Scroll to the quiz section
+            document.getElementById('quiz').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        prevQuestionBtn.addEventListener('click', () => {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                loadQuestion();
+            }
+        });
+
+        nextQuestionBtn.addEventListener('click', () => {
+            if (currentQuestionIndex < quizQuestions.length - 1) {
+                currentQuestionIndex++;
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        });
+
+        endQuizBtn.addEventListener('click', () => {
+            showResults();
+        });
+
+        reviewQuizBtn.addEventListener('click', reviewAnswers);
+        restartQuizBtn.addEventListener('click', restartQuiz); // Button after quiz ends
+        restartQuizDuringBtn.addEventListener('click', restartQuiz); // New button for during quiz
+        restartQuizFromReviewBtn.addEventListener('click', restartQuiz); // New button for review area
+
+        // Initial load
+        loadQuestion();
+    </script>
+</body>
+</html>
